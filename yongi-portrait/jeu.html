@@ -344,7 +344,7 @@ html.phone.portrait #turn { display: flex; position: fixed; inset: 0; z-index: 2
   const BARH = () => 150 * UK;
   // the lawn where things stand, in scene px
   const lawnRect = () => { const r = rackGeom(), [x0, y0] = cssToScene(16 * UK, r.bottom + 16 * UK), [x1, y1] = cssToScene(innerWidth - 16 * UK, innerHeight - BARH() - SAFE_B * UK); return { x0, y0, x1, y1 }; };
-  const NOEL_ON = /[?&]noel\b/.test(location.search) || (d => d.getMonth() === 11 || (d.getMonth() === 0 && d.getDate() <= 6))(new Date());
+  const NOEL_ON = /[?&]noel\b/.test(location.search) || (d => d.getMonth() === 11 || (d.getMonth() === 10 && d.getDate() >= 30) || (d.getMonth() === 0 && d.getDate() <= 6))(new Date());
   if (PORT) { document.documentElement.classList.add('port'); document.documentElement.style.setProperty('--uk', UK); }
   // ---------- world constants ----------
   const W = 1600, H = 900;
