@@ -81,6 +81,7 @@ html.bare #pboot { display: flex; }
     setTimeout(go, 22000); })();
 </script>
 <div class="stage"><div class="phone" id="phone"><iframe src="jeu.html" title="Yongi · iOLO GOTCHI" allow="autoplay; fullscreen" allowfullscreen></iframe></div></div>
+<script>if (/[?&]noel\b/.test(location.search)) document.querySelector('#phone iframe').src = 'jeu.html?noel';</script>
 <script>
 (() => {
   const ph = document.getElementById('phone'), bare = document.documentElement.classList.contains('bare');
