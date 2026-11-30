@@ -1141,37 +1141,49 @@ function outline(p){if(!msk)return null;const N=128,rmax=Math.max(p.rx,p.ry)*1.7
   return r.map((d,k)=>{const a=k/N*Math.PI*2;return[p.cx+Math.cos(a)*d,p.cy+Math.sin(a)*d]})}
 function ellipsePts(p){const N=96,R=-p.rot,cr=Math.cos(R),sr=Math.sin(R),o=[];
   for(let k=0;k<N;k++){const a=k/N*Math.PI*2,lx=p.rx*Math.cos(a),ly=p.ry*Math.sin(a);o.push([p.cx+lx*cr-ly*sr,p.cy+lx*sr+ly*cr])}return o}
-function drawAnts(pts,alpha,col){
-  /* selection: a green energy ball runs along the outline, dragging a long glowing trail (more than half the shape) */
-  const N=pts.length,L=[0];for(let i=0;i<N;i++){const a=pts[i],b=pts[(i+1)%N];L.push(L[i]+Math.hypot(b[0]-a[0],b[1]-a[1]))}
-  const per=L[N];if(per<4)return;
-  const at=s=>{s=((s%per)+per)%per;let i=0;while(L[i+1]<s)i++;const f=(s-L[i])/Math.max(1e-6,L[i+1]-L[i]),a=pts[i],b=pts[(i+1)%N];return[a[0]+(b[0]-a[0])*f,a[1]+(b[1]-a[1])*f]};
+/* selection: a green energy ball runs along the outline, dragging a long glowing trail (70% of the shape).
+   Built for speed: the outline's arc length is cached, the trail is drawn as a dozen batched bands, and extra selected
+   parts (a whole text…) get a light version. */
+const ANTC=new WeakMap();
+function antPrep(pts){let c=ANTC.get(pts);if(c)return c;const N=pts.length,L=new Float32Array(N+1);for(let i=0;i<N;i++){const a=pts[i],b=pts[(i+1)%N];L[i+1]=L[i]+Math.hypot(b[0]-a[0],b[1]-a[1])}
+  c={N,L,per:L[N]};ANTC.set(pts,c);return c}
+function drawAnts(pts,alpha,col,lite){
+  const {N,L,per}=antPrep(pts);if(per<4)return;
+  const at=s=>{s=((s%per)+per)%per;let lo=0,hi=N;while(hi-lo>1){const m=(lo+hi)>>1;if(L[m]<=s)lo=m;else hi=m}const i=lo,f=(s-L[i])/Math.max(1e-6,L[i+1]-L[i]),a=pts[i],b=pts[(i+1)%N];return[a[0]+(b[0]-a[0])*f,a[1]+(b[1]-a[1])*f]};
   const still=RM.matches,T=performance.now()/1000,speed=Math.max(160,per*.42),head=still?per*.25:T*speed,trail=per*.7;
-  const R=Math.max(4.5,Math.min(9,per/70)),steps=Math.max(60,Math.round(trail/1.6));
-  const P=[];for(let k=0;k<=steps;k++){const u=k/steps,q=at(head-u*trail),w=still?0:Math.sin(T*9-u*26)*R*.18*u;P.push([q,u,w])}
+  const R=Math.max(lite?3:4.5,Math.min(lite?5:9,per/70)),steps=Math.max(24,Math.min(lite?40:110,Math.round(trail/6)));
+  const P=new Array(steps+1);for(let k=0;k<=steps;k++)P[k]=at(head-k/steps*trail);
   octx.save();octx.globalAlpha=alpha;octx.lineCap='round';octx.lineJoin='round';
-  /* faint full outline so the selection reads even where the trail isn't */
-  octx.strokeStyle='rgba(120,255,150,.18)';octx.lineWidth=1.2;octx.beginPath();pts.forEach((q,i)=>i?octx.lineTo(q[0],q[1]):octx.moveTo(q[0],q[1]));octx.closePath();octx.stroke();
+  if(!lite){octx.strokeStyle='rgba(120,255,150,.18)';octx.lineWidth=1.2;octx.beginPath();for(let i=0;i<N;i+=2){const q=pts[i];i?octx.lineTo(q[0],q[1]):octx.moveTo(q[0],q[1])}octx.closePath();octx.stroke()}
   octx.globalCompositeOperation='lighter';
-  /* trail: segments drawn tail first, thinning and fading toward the end */
-  const pass=(wMul,col,aMul)=>{for(let k=steps;k>0;k--){const [q0,u]=P[k],[q1]=P[k-1],f=1-u;
-      octx.strokeStyle=`rgba(${col},${aMul*Math.pow(f,.85)})`;octx.lineWidth=Math.max(.6,R*wMul*(.15+.85*Math.pow(f,.8)));
-      octx.beginPath();octx.moveTo(q0[0],q0[1]);octx.lineTo(q1[0],q1[1]);octx.stroke()}};
-  pass(3.2,'40,255,110',.10);pass(1.7,'70,255,130',.28);pass(.75,'170,255,190',.75);pass(.25,'245,255,240',.9);
-  /* sparks shed along the trail */
-  for(let j=0;j<26;j++){const h=((Math.sin(j*91.7)*43758.5)%1+1)%1,u=((h+(still?0:T*.35))%1),q=at(head-u*trail),f=1-u,
-      d=(still?.5:((T*1.7+h*7)%1))*R*2.2,an=h*40+T*(still?0:3),x=q[0]+Math.cos(an)*d,y=q[1]+Math.sin(an)*d,r=.6+1.4*f;
-    octx.fillStyle=`rgba(190,255,200,${.8*f*(1-d/(R*2.4))})`;octx.beginPath();octx.arc(x,y,r,0,Math.PI*2);octx.fill()}
+  /* trail: BANDS batched paths, each with one width and alpha, tail first */
+  const BANDS=lite?6:12,per_=Math.ceil(steps/BANDS);
+  const layers=lite?[[1.6,'70,255,130',.3],[.6,'200,255,210',.8]]:[[3.2,'40,255,110',.10],[1.7,'70,255,130',.28],[.75,'170,255,190',.75],[.25,'245,255,240',.9]];
+  for(const [wMul,c,aMul] of layers)for(let bI=BANDS-1;bI>=0;bI--){const k0=bI*per_,k1=Math.min(steps,k0+per_);if(k0>=k1)continue;const u=(k0+k1)/2/steps,f=1-u;
+    octx.strokeStyle=`rgba(${c},${aMul*Math.pow(f,.85)})`;octx.lineWidth=Math.max(.6,R*wMul*(.15+.85*Math.pow(f,.8)));
+    octx.beginPath();octx.moveTo(P[k0][0],P[k0][1]);for(let k=k0+1;k<=k1;k++)octx.lineTo(P[k][0],P[k][1]);octx.stroke()}
+  if(!lite){/* sparks shed along the trail */
+    octx.fillStyle='rgb(190,255,200)';
+    for(let j=0;j<16;j++){const h=((Math.sin(j*91.7)*43758.5)%1+1)%1,u=((h+(still?0:T*.35))%1),q=P[Math.min(steps,Math.round(u*steps))],f=1-u,
+        d=(still?.5:((T*1.7+h*7)%1))*R*2.2,an=h*40+T*(still?0:3),r=.6+1.4*f;
+      octx.globalAlpha=alpha*Math.max(0,.8*f*(1-d/(R*2.4)));octx.beginPath();octx.arc(q[0]+Math.cos(an)*d,q[1]+Math.sin(an)*d,r,0,Math.PI*2);octx.fill()}
+    octx.globalAlpha=alpha}
   /* the ball: halo, body, hot core */
-  const [hq]=P[0],pulse=still?1:1+.12*Math.sin(T*14);
+  const hq=P[0],pulse=still?1:1+.12*Math.sin(T*14);
   let g=octx.createRadialGradient(hq[0],hq[1],0,hq[0],hq[1],R*4.2*pulse);g.addColorStop(0,'rgba(80,255,130,.55)');g.addColorStop(.4,'rgba(40,230,100,.18)');g.addColorStop(1,'rgba(20,200,80,0)');
   octx.fillStyle=g;octx.beginPath();octx.arc(hq[0],hq[1],R*4.2*pulse,0,Math.PI*2);octx.fill();
   g=octx.createRadialGradient(hq[0],hq[1],0,hq[0],hq[1],R*1.25*pulse);g.addColorStop(0,'rgba(255,255,255,1)');g.addColorStop(.35,'rgba(200,255,210,.95)');g.addColorStop(.75,'rgba(70,255,120,.8)');g.addColorStop(1,'rgba(30,220,90,0)');
   octx.fillStyle=g;octx.beginPath();octx.arc(hq[0],hq[1],R*1.25*pulse,0,Math.PI*2);octx.fill();
-  /* little electric arcs around the ball */
-  if(!still){octx.strokeStyle='rgba(210,255,220,.7)';octx.lineWidth=.8;for(let j=0;j<3;j++){const a0=T*7+j*2.1,r1=R*1.1,r2=R*(1.9+.5*Math.sin(T*23+j));
-    octx.beginPath();octx.moveTo(hq[0]+Math.cos(a0)*r1,hq[1]+Math.sin(a0)*r1);octx.lineTo(hq[0]+Math.cos(a0+.35)*(r1+r2)/2+Math.sin(T*40+j)*1.5,hq[1]+Math.sin(a0+.35)*(r1+r2)/2);octx.lineTo(hq[0]+Math.cos(a0+.1)*r2,hq[1]+Math.sin(a0+.1)*r2);octx.stroke()}}
+  if(!still&&!lite){octx.strokeStyle='rgba(210,255,220,.7)';octx.lineWidth=.8;octx.beginPath();for(let j=0;j<3;j++){const a0=T*7+j*2.1,r1=R*1.1,r2=R*(1.9+.5*Math.sin(T*23+j));
+    octx.moveTo(hq[0]+Math.cos(a0)*r1,hq[1]+Math.sin(a0)*r1);octx.lineTo(hq[0]+Math.cos(a0+.35)*(r1+r2)/2+Math.sin(T*40+j)*1.5,hq[1]+Math.sin(a0+.35)*(r1+r2)/2);octx.lineTo(hq[0]+Math.cos(a0+.1)*r2,hq[1]+Math.sin(a0+.1)*r2)}octx.stroke()}
   octx.restore()}
+/* outlines are traced from the mask once per view and reused every frame */
+const OUTC={key:'',pts:null};
+function outlineCached(p,b,mx){const key=[sel,mx,p.cx.toFixed(1),p.cy.toFixed(1),p.rx.toFixed(1),p.ry.toFixed(1),p.rot.toFixed(3),!!msk,mw,mh,S.blobs.length].join();
+  if(OUTC.key!==key||OUTC.msk!==msk){OUTC.key=key;OUTC.msk=msk;OUTC.pts=outline(p)||ellipsePts(p)}return OUTC.pts}
+const ELLC=new WeakMap();
+function ellipseCached(p,o,mx){const key=[mx,p.cx.toFixed(1),p.cy.toFixed(1),p.rx.toFixed(1),p.ry.toFixed(1),p.rot.toFixed(3)].join();let c=ELLC.get(o);if(!c)ELLC.set(o,c={});if(c[mx]&&c[mx].key===key)return c[mx].pts;
+  const pts=ellipsePts(p);c[mx]={key,pts};return pts}
 function drawBrush(d){if(tool!=='pull'||!hov)return;let b=drag&&drag.mode==='pull'?drag.b:null;
   if(!b){const h=pickSel(hov[0],hov[1])||pick(hov[0],hov[1]);b=h.i>=0?S.blobs[h.i]:S.blobs[sel]}if(!b)return;
   const ap=drag&&drag.mode==='pull'?drag.pull:null,rW=ap?ap.r:pullR*avgR(b),den=proj(b,false).den,rr=Math.max(4,rW/den*fh/2*VW.z);
@@ -1206,9 +1218,11 @@ function drawOverlay(){drawSketch();if(AN.on)return;if(hovCut>=0&&(drag||RM_.st!
   if(!on){cancelAnimationFrame(antRaf);antRaf=0;return}
   const b=S.blobs[sel];octx.setTransform(d,0,0,d,0,0);
   const t=RM.matches?0:performance.now()/1000*.45,fb=hex(b.col).map(v=>v*255);
-  const ring=(mx,alpha,dir)=>{const p=proj(b,mx);drawAnts(outline(p)||ellipsePts(p),alpha,b.col)};
+  const ring=(mx,alpha,dir)=>{const p=proj(b,mx);drawAnts(mx?(outline(p)||ellipsePts(p)):outlineCached(p,b,mx),alpha,b.col)};
   ring(false,1,1);if(b.m&&Math.abs(b.x)>1e-3)ring(true,.6,-1);
-  for(const o of others())for(const mx of(o.m&&Math.abs(o.x)>1e-3?[false,true]:[false]))drawAnts(ellipsePts(proj(o,mx)),mx?.5:.9,o.col);
+  {const os=others(),lite=os.length>3,many=os.length>24;os.forEach((o,oi)=>{for(const mx of(o.m&&Math.abs(o.x)>1e-3?[false,true]:[false])){const pr=proj(o,mx),pts=ellipseCached(pr,o,mx);
+    if(many){octx.save();octx.globalAlpha=mx?.4:.7;octx.strokeStyle='rgba(110,255,150,.75)';octx.lineWidth=1.1;octx.beginPath();pts.forEach((q,i)=>i?octx.lineTo(q[0],q[1]):octx.moveTo(q[0],q[1]));octx.closePath();octx.stroke();octx.restore()}
+    else drawAnts(pts,mx?.5:.9,o.col,lite)}})}
   if(tool==='pull')drawHandles(b);
   if(!RM.matches&&!antRaf)antRaf=requestAnimationFrame(()=>{antRaf=0;drawOverlay()});}
 /* everything under the cursor; the smallest shape wins, so little blobs and pulled drops stay clickable
