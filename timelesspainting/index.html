@@ -2022,18 +2022,30 @@ function txLetterCol(t,ci,n){const f=n>1?ci/(n-1):0;
   const [h,s,l]=txToHsl(t.c1);return txHsl((h+f*.85)%1,Math.max(.55,s),Math.min(.72,Math.max(.5,l)))}
 /* ---- typefaces: the built-in blob font, or any font the browser can draw, turned into strokes by thinning its letters ---- */
 const TXFONTS={sys:['Helvetica Neue','Arial','Futura','Avenir Next','Gill Sans','Optima','Georgia','Times New Roman','Didot','Baskerville','Hoefler Text','Rockwell','Courier New','American Typewriter','Menlo','Impact','Arial Rounded MT Bold','Cooper Black','Copperplate','Chalkboard SE','Marker Felt','Comic Sans MS','Snell Roundhand','Brush Script MT','Zapfino','Papyrus','Segoe UI','Verdana','Trebuchet MS','Palatino'],
-  web:['Bebas Neue','Archivo Black','Syne','Righteous','Bungee','Fredoka','Playfair Display','Abril Fatface','Lobster','Pacifico','Caveat','Space Mono','Rubik','Monoton']};
+  web:['Bebas Neue','Archivo Black','Syne','Righteous','Bungee','Fredoka','Playfair Display','Abril Fatface','Lobster','Pacifico','Caveat','Space Mono','Rubik','Monoton'],
+  /* calligraphic scripts (free web fonts), drawn as long flowing strokes */
+  cal:['Great Vibes','Pinyon Script','Alex Brush','Allura','Parisienne','Italianno','Mrs Saint Delafield','Monsieur La Doulaise','Herr Von Muellerhoff','Rouge Script','Petit Formal Script','Imperial Script','Corinthia','Ephesis','Birthstone Bounce','Ballet','Luxurious Script','Meow Script','Water Brush','Sacramento','Yesteryear','Dancing Script','Tangerine','Lavishly Yours']};
+TXFONTS.webAll=[...TXFONTS.web,...TXFONTS.cal];
+/* fonts imported from a file (.ttf .otf .woff); kept in this browser so they are there next time */
+const TXU={names:[],db:null};
+function txUdb(){return TXU.db||(TXU.db=new Promise((res,rej)=>{try{const r=indexedDB.open('timeless-fonts',1);r.onupgradeneeded=()=>r.result.createObjectStore('f');r.onsuccess=()=>res(r.result);r.onerror=()=>rej(r.error)}catch(e){rej(e)}}))}
+async function txUadd(name,buf,save){const ff=new FontFace(name,buf);await ff.load();document.fonts.add(ff);if(!TXU.names.includes(name))TXU.names.push(name);
+  [...TXR.keys()].forEach(k=>{if(k.startsWith(name+'|'))TXR.delete(k)});
+  if(save){try{const db=await txUdb();db.transaction('f','readwrite').objectStore('f').put(buf,name)}catch(e){}}}
+async function txUloadAll(){try{const db=await txUdb();const st=db.transaction('f').objectStore('f');const keys=await new Promise(r=>{const q=st.getAllKeys();q.onsuccess=()=>r(q.result)});
+  for(const k of keys){const buf=await new Promise(r=>{const q=db.transaction('f').objectStore('f').get(k);q.onsuccess=()=>r(q.result)});try{await txUadd(k,buf,false)}catch(e){}}}catch(e){}
+  return TXU.names}
 const txHasFont=(()=>{const c=document.createElement('canvas').getContext('2d'),T='mmmmmmmmmmlli WQ@#';return f=>['monospace','serif','sans-serif'].some(b=>{c.font=`40px ${b}`;const w0=c.measureText(T).width;c.font=`40px "${f}",${b}`;return c.measureText(T).width!==w0})})();
 const TXR=new Map(),txWebReady=new Set();
 function txLoadWeb(f){if(txWebReady.has(f))return Promise.resolve(true);
   if(!document.querySelector(`link[data-txf="${f}"]`)){const l=document.createElement('link');l.rel='stylesheet';l.dataset.txf=f;l.href='https://fonts.googleapis.com/css2?family='+encodeURIComponent(f).replace(/%20/g,'+')+'&display=block';document.head.appendChild(l)}
   return Promise.race([document.fonts.load(`120px "${f}"`,'AaBbHh').then(r=>!!r.length),new Promise(r=>setTimeout(()=>r(false),6000))]).then(ok=>{if(ok){txWebReady.add(f);[...TXR.keys()].forEach(k=>{if(k.startsWith(f+'|'))TXR.delete(k)})}return ok})}
 function txRaster(fam,ch,detail){const key=fam+'|'+detail+'|'+ch;if(TXR.has(key))return TXR.get(key);
-  const F=120,c=document.createElement('canvas'),x=c.getContext('2d',{willReadFrequently:true}),font=`${F}px "${fam}",sans-serif`;x.font=font;
+  const F=240,c=document.createElement('canvas')   /* drawn large so the hairlines of script fonts stay in one piece */,x=c.getContext('2d',{willReadFrequently:true}),font=`${F}px "${fam}",sans-serif`;x.font=font;
   const capPx=x.measureText('H').actualBoundingBoxAscent||F*.7,m=x.measureText(ch),pad=Math.ceil(F*.2);
-  const L=Math.ceil(m.actualBoundingBoxLeft||0),Rr=Math.ceil(m.actualBoundingBoxRight||m.width),W=Math.max(8,L+Rr+pad*2),H=Math.ceil(F*1.7);
-  c.width=W;c.height=H;x.font=font;x.fillStyle='#000';x.textBaseline='alphabetic';const bx=pad+L,by=Math.ceil(F*1.2);x.fillText(ch,bx,by);
-  const d=x.getImageData(0,0,W,H).data,N=W*H,B=new Uint8Array(N);for(let i=0;i<N;i++)B[i]=d[i*4+3]>110?1:0;
+  const L=Math.ceil(m.actualBoundingBoxLeft||0),Rr=Math.ceil(m.actualBoundingBoxRight||m.width),W=Math.max(8,L+Rr+pad*2),asc=Math.ceil(Math.max(F*1.05,m.actualBoundingBoxAscent||0)),desc=Math.ceil(Math.max(F*.35,m.actualBoundingBoxDescent||0)),H=asc+desc+pad*2;   /* tall enough for swashes */
+  c.width=W;c.height=H;x.font=font;x.fillStyle='#000';x.textBaseline='alphabetic';const bx=pad+L,by=pad+asc;x.fillText(ch,bx,by);
+  const d=x.getImageData(0,0,W,H).data,N=W*H,B=new Uint8Array(N);for(let i=0;i<N;i++)B[i]=d[i*4+3]>56?1:0;for(let X=0;X<W;X++){B[X]=0;B[N-W+X]=0}for(let y=0;y<H;y++){B[y*W]=0;B[y*W+W-1]=0}
   /* distance to the edge (chamfer 3-4), gives the stroke thickness */
   const D=new Float32Array(N);for(let i=0;i<N;i++)D[i]=B[i]?1e9:0;
   for(let y=1;y<H-1;y++)for(let X=1;X<W-1;X++){const i=y*W+X;if(!D[i])continue;D[i]=Math.min(D[i],D[i-1]+3,D[i-W]+3,D[i-W-1]+4,D[i-W+1]+4)}
@@ -2058,17 +2070,21 @@ function txRaster(fam,ch,detail){const key=fam+'|'+detail+'|'+ch;if(TXR.has(key)
     if(st<0){st=sk.find(i=>!vis[i]);if(st==null)break}
     polys.push(walk(st,pre))}
   /* simplify (Douglas-Peucker), drop thinning spurs, convert to cap-height units with a radius per point */
-  const eps=1+3.2*(1-detail),rdp=(P,a,b,out)=>{let mx=0,mi=-1;const [ax,ay]=P[a],[bx2,by2]=P[b],L2=Math.hypot(bx2-ax,by2-ay)||1;
+  const eps=(1+3.2*(1-detail))*F/120,rdp=(P,a,b,out)=>{let mx=0,mi=-1;const [ax,ay]=P[a],[bx2,by2]=P[b],L2=Math.hypot(bx2-ax,by2-ay)||1;
     for(let k=a+1;k<b;k++){const dd=Math.abs((by2-ay)*P[k][0]-(bx2-ax)*P[k][1]+bx2*ay-by2*ax)/L2;if(dd>mx){mx=dd;mi=k}}
     if(mx>eps){rdp(P,a,mi,out);rdp(P,mi,b,out)}else out.push(P[b])};
   const maxD=sk.reduce((a,i)=>Math.max(a,D[i]),1),strokes=[];
   for(const poly of polys){const P=poly.map(i=>[i%W,(i/W)|0,D[i]]);let len=0;for(let k=1;k<P.length;k++)len+=Math.hypot(P[k][0]-P[k-1][0],P[k][1]-P[k-1][1]);
     const ends=[poly[0],poly[poly.length-1]].filter(i=>cnt(i)===1).length;
-    if(len<maxD*1.3&&ends>0&&P.length<sk.length)continue;      /* a little spur or tick left by thinning */
+    if(len<maxD*1.3&&ends===0&&P.length<sk.length)continue;   /* tiny joins left by the thinning's staircases */
+    if(len<maxD*1.3&&ends>0&&P.length<sk.length){              /* a little spur or tick left by thinning… */
+      const pk=P.reduce((a,q)=>q[2]>a[2]?q:a,P[0]);if(ends===2&&pk[2]>maxD*.45)strokes.push([[(pk[0]-bx)/capPx,(by-pk[1])/capPx,pk[2]/capPx]]);   /* …unless it is a dot on its own (i, j, full stop) */
+      continue}
+    if(len<F*.02&&ends===2)continue;                            /* stray specks */
     const out=[P[0]];if(P.length>2)rdp(P,0,P.length-1,out);else if(P.length===2)out.push(P[1]);
     strokes.push(out.map(([X,Y,r])=>[(X-bx)/capPx,(by-Y)/capPx,Math.max(.6,r)/capPx]))}
   if(!strokes.length&&sk.length){const i=sk.reduce((a,j)=>D[j]>D[a]?j:a,sk[0]);strokes.push([[(i%W-bx)/capPx,(by-((i/W)|0))/capPx,D[i]/capPx]])}
-  const g={w:m.width/capPx,s:strokes,raster:true};TXR.set(key,g);return g}
+  const g={w:m.width/capPx,s:strokes,raster:true,mr:maxD/capPx};TXR.set(key,g);return g}
 function txGlyph(t,c){if(!t.font||t.font==='blob'){const g=TXF[txNorm(c)];return g||null}
   if(c===' ')return null;return txRaster(t.font,c,t.detail??.5)}
 function txSpace(t){if(!t.font||t.font==='blob')return .42;const x=document.createElement('canvas').getContext('2d');x.font=`120px "${t.font}",sans-serif`;return x.measureText(' ').width/(x.measureText('H').actualBoundingBoxAscent||84)}
@@ -2118,7 +2134,7 @@ function txGen(t){const s=t.size,T0=Math.max(.004,t.weight*s),wm=t.weight/.1,{li
       const seg=(p,q,T)=>{const mx=(p[0]+q[0])/2,my=(p[1]+q[1])/2,len=Math.hypot(q[0]-p[0],q[1]-p[1]),[wx,wy]=R(mx,my);
         out.push(mk(wx+off[0],wy+off[1],len/2+T*1.05,T,Math.atan2(q[1]-p[1],q[0]-p[0])+(t.rot||0),'capsule',mx,my))};
       const turnAt=(pts,k)=>{const a=pts[k-1],b=pts[k],c2=pts[k+1];if(!c2)return 9;const t1=Math.atan2(b[1]-a[1],b[0]-a[0]),t2=Math.atan2(c2[1]-b[1],c2[0]-b[0]);return Math.abs(((t2-t1)+Math.PI*3)%(Math.PI*2)-Math.PI)};
-      for(const st of g.s){const pts=st.map(p=>{const q=P(p[0],p[1]);q.push(g.raster?Math.max(.002,p[2]*s*wm):T0);return q});
+      for(const st of g.s){const pts=st.map(p=>{const q=P(p[0],p[1]);q.push(g.raster?Math.max(.002,p[2]*s*wm,(g.mr||0)*s*wm*.5):T0)   /* hairlines keep at least half the thickest stroke */;return q});
         if(pts.length===1){const [wx,wy]=R(pts[0][0],pts[0][1]),T=pts[0][2]*1.15;out.push(mk(wx+off[0],wy+off[1],T,T,0,null,pts[0][0],pts[0][1]));continue}
         if(g.raster){for(let k=1;k<pts.length;k++)seg(pts[k-1],pts[k],(pts[k-1][2]+pts[k][2])/2);continue}
         /* built-in font: merge short, gently turning steps (arcs) into one blob; keep the corners */
@@ -2217,20 +2233,31 @@ $('#txDel').addEventListener('click',()=>{const t=txById(TX.cur);if(!t)return;S.
 /* keep the panel honest after undo, loads and deletions */
 /* typeface menu: built-in blob font, fonts found on this computer, web fonts loaded on demand, or any font by name */
 {const sel_=$('#txFont');const avail=TXFONTS.sys.filter(txHasFont);
-  sel_.innerHTML='<option value="blob">Blob (built-in)</option>'+(avail.length?'<optgroup label="On this computer">'+avail.map(f=>`<option value="${f}">${f}</option>`).join('')+'</optgroup>':'')+
-    '<optgroup label="Web fonts">'+TXFONTS.web.map(f=>`<option value="web:${f}">${f}</option>`).join('')+'</optgroup><option value="custom">Other font by name…</option>';
+  const fill=()=>{const cur=sel_.value;sel_.innerHTML='<option value="blob">Blob (built-in)</option>'+
+    (TXU.names.length?'<optgroup label="My fonts">'+TXU.names.map(f=>`<option value="${f}">${f}</option>`).join('')+'</optgroup>':'')+
+    '<optgroup label="Calligraphy">'+TXFONTS.cal.map(f=>`<option value="web:${f}">${f}</option>`).join('')+'</optgroup>'+
+    (avail.length?'<optgroup label="On this computer">'+avail.map(f=>`<option value="${f}">${f}</option>`).join('')+'</optgroup>':'')+
+    '<optgroup label="Web fonts">'+TXFONTS.web.map(f=>`<option value="web:${f}">${f}</option>`).join('')+'</optgroup><option value="import">Import a font file…</option><option value="custom">Other font by name…</option>';
+    if(cur)sel_.value=cur};
+  fill();
+  const fin=document.createElement('input');fin.type='file';fin.accept='.ttf,.otf,.woff,.woff2,font/*';fin.multiple=true;fin.hidden=true;document.body.appendChild(fin);
+  fin.addEventListener('change',async()=>{let last=null;for(const f of fin.files){const name=f.name.replace(/\.(ttf|otf|woff2?)$/i,'').replace(/[-_]+/g,' ').replace(/\s*Regular$/i,'').trim();
+      try{await txUadd(name,await f.arrayBuffer(),true);last=name}catch(e){toast(`“${f.name}” could not be read as a font.`)}}
+    fin.value='';fill();if(last){toast(`Added ${last}.`);setFont(last)}else txPanel()});
+  txUloadAll().then(n=>{if(!n.length)return;fill();txPanel();(S.texts||[]).forEach(t=>{if(n.includes(t.font))txBuild(t)});requestRender()});
   const setFont=async f=>{const t=txById(TX.cur);if(!t)return;
     if(f.startsWith('web:')){f=f.slice(4);toast(`Loading ${f}…`);const ok=await txLoadWeb(f);if(!ok){toast(`${f} could not be loaded here.`);txPanel();return}}
-    else if(f!=='blob'&&!txHasFont(f)){toast(`“${f}” is not installed on this computer.`);txPanel();return}
-    txHarvest(t);t.font=f;txRe(true);commitSoon();txPanel()};
-  sel_.addEventListener('change',()=>{const v=sel_.value;$('#txCustomRow').hidden=v!=='custom';if(v==='custom'){$('#txCustom').focus();return}setFont(v)});
+    else if(f!=='blob'&&!TXU.names.includes(f)&&!txHasFont(f)){toast(`“${f}” is not installed on this computer.`);txPanel();return}
+    txHarvest(t);t.font=f;if(TXFONTS.cal.includes(f)||TXU.names.includes(f)){if(t.k>=.12)t.k=.05;if(Math.abs(t.track-.16)<1e-6)t.track=0}   /* scripts: open loops, joined letters */
+    txRe(true);commitSoon();txPanel()};
+  sel_.addEventListener('change',()=>{const v=sel_.value;$('#txCustomRow').hidden=v!=='custom';if(v==='custom'){$('#txCustom').focus();return}if(v==='import'){fin.click();txPanel();return}setFont(v)});
   $('#txCustomGo').addEventListener('click',()=>{const v=$('#txCustom').value.trim();if(v)setFont(v)});
   $('#txCustom').addEventListener('keydown',e=>{e.stopPropagation();if(e.key==='Enter')$('#txCustomGo').click()});
   $('#txDetail').addEventListener('input',e=>{const t=txById(TX.cur);if(!t)return;t.detail=+e.target.value;$('#txDetailo').textContent=t.detail.toFixed(2);txRe()});$('#txDetail').addEventListener('change',commitSoon)}
 $('#txResetDef').addEventListener('click',()=>{const t=txById(TX.cur);if(!t)return;txHarvest(t);const strip=e=>{for(const k of['sx','sy','sz','drot','dz','pulls','disp','dispS','shape'])delete e[k]};
   Object.values(t.le).forEach(strip);Object.values(t.pe).forEach(strip);(t.field||[]).forEach(f=>strip(f[2]));S.blobs=S.blobs.filter(b=>!(b.txt&&b.txt.id===t.id));txBuild(t,false);syncBlob();requestRender();commitSoon()});
 /* web fonts used by a saved scene are fetched again when it opens */
-setInterval(()=>{(S.texts||[]).forEach(t=>{if(t.font&&t.font!=='blob'&&TXFONTS.web.includes(t.font)&&!txWebReady.has(t.font)&&!t._loading){t._loading=1;txLoadWeb(t.font).then(ok=>{t._loading=0;if(ok){TXR.forEach((v,k)=>{if(k.startsWith(t.font+'|'))TXR.delete(k)});txBuild(t);requestRender()}})}})},1500);
+setInterval(()=>{(S.texts||[]).forEach(t=>{if(t.font&&t.font!=='blob'&&TXFONTS.webAll.includes(t.font)&&!txWebReady.has(t.font)&&!t._loading){t._loading=1;txLoadWeb(t.font).then(ok=>{t._loading=0;if(ok){TXR.forEach((v,k)=>{if(k.startsWith(t.font+'|'))TXR.delete(k)});txBuild(t);requestRender()}})}})},1500);
 
 setInterval(()=>{if(document.hidden)return;if(S.texts)S.texts=S.texts.filter(t=>S.blobs.some(b=>b.txt&&b.txt.id===t.id));if(TX.cur&&!txById(TX.cur)){TX.cur=null;txPanel()}},800);
 txPanel();
