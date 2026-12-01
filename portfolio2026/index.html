@@ -1,0 +1,568 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="utf-8">
+<meta name="robots" content="noindex, nofollow">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Mathieu Missiaen — Portfolio 2026</title>
+<style>
+
+@font-face{font-family:'Billa Mount';src:url(fonts/d1da6abbb1b5ef656509d567dd6eae0b.ttf) format('truetype');font-display:block}
+@font-face{font-family:'IBM Plex Mono';font-weight:300;src:url(fonts/ibm-plex-mono-latin-300-normal.woff2) format('woff2')}
+@font-face{font-family:'IBM Plex Mono';font-weight:400;src:url(fonts/ibm-plex-mono-latin-400-normal.woff2) format('woff2')}
+
+html,body{margin:0;height:100%;background:#EDE7DC;overflow:hidden}
+#viewport{position:fixed;inset:0;display:flex;align-items:center;justify-content:center}
+#deck{position:relative;width:1920px;height:1080px;flex:none;transform-origin:center center}
+#deck>section{position:absolute;left:0;top:0;width:1920px;height:1080px;overflow:hidden;display:none !important}
+#deck>section.on{display:flex !important;animation:slidein .5s ease both}
+@keyframes slidein{from{opacity:0}to{opacity:1}}
+#deck p{margin:0}
+#deck img,#deck video{display:block}
+#deck video.mos,#deck .cropbox{position:absolute}
+.spread video{height:1060px;width:auto}
+#hud{position:fixed;right:18px;bottom:14px;font:300 13px 'IBM Plex Mono',monospace;color:#6E6A63;letter-spacing:.1em;opacity:0;transition:opacity .4s}
+body.hud #hud{opacity:1}
+#help{position:fixed;left:50%;bottom:22px;transform:translateX(-50%);font:300 14px 'IBM Plex Mono',monospace;color:#6E6A63;background:rgba(237,231,220,.92);padding:10px 18px;border-radius:4px;transition:opacity 1s}
+:root{--noir:#0F0E0D;--ivory:#EFEAE0;--ivmute:#9A958C}
+section{background:var(--noir);color:var(--ivory);font-family:'IBM Plex Mono',monospace;padding:0;display:flex;box-sizing:border-box}
+.side{width:1110px;box-sizing:border-box;padding:128px;display:flex;flex-direction:column;justify-content:flex-end}
+.sub{font-size:24px;font-weight:300;letter-spacing:.06em;line-height:1.6;color:var(--ivmute);margin:0}
+.count{font-size:24px;letter-spacing:.2em;color:var(--ivory);margin:24px 0 0}
+.stage{position:relative;overflow:hidden;width:810px;height:1080px}
+.stage img{position:absolute;left:0;top:0;width:810px;height:1080px;object-fit:cover}
+.stage img.in{animation:slowzoom 1.8s cubic-bezier(.16,.8,.2,1) both}
+.stage img.fragment{opacity:0;transform:scale(1.16);transition:opacity 1.2s ease, transform 2.2s cubic-bezier(.16,.8,.2,1)}
+.stage img.fragment.visible{opacity:1;transform:scale(1)}
+.stack{position:relative;height:40px;width:600px;margin-top:24px}
+.stack p{position:absolute;left:0;top:0;margin:0;width:600px;background:var(--noir);font-size:24px;letter-spacing:.2em}
+.stack p.fragment{opacity:0;transition:opacity .4s ease}
+.stack p.fragment.visible{opacity:1}
+.script{position:absolute;margin:0;color:var(--ivory);line-height:1;white-space:nowrap}
+@keyframes slowzoom{from{opacity:0;transform:scale(1.16)}to{opacity:1;transform:scale(1)}}
+/* T1 — Pinyon Script, copperplate, -12° */
+.t1 .script{font-family:'Pinyon Script',cursive;font-size:330px;left:110px;top:250px;width:1300px;transform:rotate(-12deg);animation:in1 2s cubic-bezier(.22,.8,.25,1) .35s both, float1 4.5s ease-in-out 2.35s infinite alternate}
+@keyframes in1{from{opacity:0;transform:translate(-40px,24px) rotate(-12deg)}to{opacity:1;transform:translate(0,0) rotate(-12deg)}}
+@keyframes float1{from{transform:translate(0,0) rotate(-12deg)}to{transform:translate(6px,-16px) rotate(-11.2deg)}}
+/* T2 — Monsieur La Doulaise, flamboyant, -18°, crosses the image */
+.t2 .script{font-family:'Monsieur La Doulaise',cursive;font-size:440px;left:60px;top:220px;width:1600px;transform:rotate(-18deg);animation:in2 1.6s cubic-bezier(.2,.7,.2,1) both;animation-delay:.3s}
+@keyframes in2{from{opacity:0;transform:translate(-80px,40px) rotate(-18deg)}to{opacity:1;transform:translate(0,0) rotate(-18deg)}}
+/* (old T3 test, face removed) Corinthia, fine, -8°, two lines */
+.t3 .script{font-family:'Corinthia',cursive;font-weight:400;font-size:380px;left:120px;top:180px;width:1200px;transform:rotate(-8deg);animation:in3 1.4s cubic-bezier(.2,.7,.2,1) both;animation-delay:.3s}
+.t3 .script2{font-family:'Corinthia',cursive;font-size:150px;left:300px;top:520px;width:1000px;transform:rotate(-8deg);color:var(--ivmute);animation:in3 1.4s cubic-bezier(.2,.7,.2,1) both;animation-delay:.55s}
+@keyframes in3{from{opacity:0;transform:translate(0,50px) rotate(-8deg)}to{opacity:1;transform:translate(0,0) rotate(-8deg)}}
+
+/* full-bleed film at the end of the carousel */
+.film{position:absolute;left:0;top:0;width:1920px;height:1080px;object-fit:cover}
+.film.fragment{opacity:0;transition:opacity 1s ease}
+.film.fragment.visible{opacity:1}
+
+/* double-page spreads over the whole slide */
+.spread{position:absolute;left:0;top:0;width:1920px;height:1080px;box-sizing:border-box;background:var(--noir);display:flex;justify-content:center;align-items:center;gap:0}
+.spread img{width:810px;height:1080px;object-fit:cover}
+.spread.solo img{width:810px;height:1080px}
+.spread.fragment{opacity:0;transform:scale(1.03);transition:opacity .9s ease, transform 1.4s cubic-bezier(.16,.8,.2,1)}
+.spread.fragment.visible{opacity:1;transform:scale(1)}
+
+/* Acne Paper: longer word, 4:5 pages */
+.acne .script{font-size:250px;top:300px}
+.spread.w45 img{width:864px;height:1080px}
+
+/* process double page */
+.proc{padding:96px;display:grid;grid-template-columns:560px 1fr;gap:64px}
+.ptext{position:relative;display:flex;flex-direction:column;justify-content:flex-end}
+.pscript{font-family:'Pinyon Script',cursive;font-size:200px;left:-10px;top:40px;width:700px;transform:rotate(-12deg);animation:in1 2s cubic-bezier(.22,.8,.25,1) .25s both, float1 4.5s ease-in-out 2.25s infinite alternate}
+.pcopy{display:flex;flex-direction:column;gap:20px}
+.plead{color:var(--ivory)}
+.pgrid{display:grid;grid-template-columns:repeat(4,1fr);grid-template-rows:repeat(3,1fr);gap:16px;height:888px}
+.tile{overflow:hidden;background:#1C1B19}
+.tile img{width:100%;height:100%;object-fit:cover}
+.g-window{grid-column:1 / 3;grid-row:1}
+.g-sheet{grid-column:3;grid-row:1}
+.g-paper{grid-column:4;grid-row:1 / 3}
+.g-nodes{grid-column:1 / 3;grid-row:2}
+.g-stack{grid-column:3;grid-row:2}
+.g-material{grid-column:1 / 3;grid-row:3}
+.g-diagram{grid-column:3 / 5;grid-row:3;background:#F4F2EE}
+.g-diagram img{object-fit:contain}
+@keyframes tilein{from{opacity:0;transform:translateY(30px)}to{opacity:1;transform:translateY(0)}}
+
+/* process board as the last step of the Acne slide */
+.pboard{position:absolute;left:0;top:0;width:1920px;height:1080px;box-sizing:border-box;padding:64px;background:var(--noir)}
+.pboard .pgrid{height:952px}
+.pboard.fragment{opacity:0;transform:scale(1.03);transition:opacity .9s ease, transform 1.4s cubic-bezier(.16,.8,.2,1)}
+.pboard.fragment.visible{opacity:1;transform:scale(1)}
+/* process board v2: tight, network large */
+.pboard{padding:10px}
+.pboard .pgrid{height:1060px;grid-template-columns:repeat(5,1fr);grid-template-rows:repeat(3,1fr);gap:6px}
+.pboard .g-nodes{grid-column:1 / 3;grid-row:1 / 3}
+.pboard .g-window{grid-column:3 / 5;grid-row:1}
+.pboard .g-paper{grid-column:5;grid-row:1 / 3}
+.pboard .g-sheet{grid-column:3;grid-row:2}
+.pboard .g-stack{grid-column:4;grid-row:2}
+.pboard .g-material{grid-column:1 / 4;grid-row:3}
+.pboard .g-diagram{grid-column:4 / 6;grid-row:3}
+
+/* video double page */
+.vd{padding:10px;display:block}
+.vgrid{display:grid;grid-template-columns:633px 634px 621px;grid-template-rows:716px 338px;gap:6px;width:1900px;height:1060px}
+.vmain{grid-column:1 / 3;grid-row:1;width:1273px;height:716px;object-fit:cover;animation:tilein 1s cubic-bezier(.2,.7,.2,1) both}
+.vcap{width:100%;height:338px;object-fit:cover;grid-row:2;animation:tilein 1s cubic-bezier(.2,.7,.2,1) .25s both}
+.vcol{grid-column:3;grid-row:1 / 3;display:flex;flex-direction:column;gap:6px;animation:tilein 1s cubic-bezier(.2,.7,.2,1) .4s both}
+.vcol img{width:621px;height:349px;object-fit:cover}
+
+/* Object & Matter */
+.om .script{font-size:230px;top:300px}
+.mos{position:absolute;object-fit:cover}
+
+/* Y/Project */
+.yp .script{font-size:280px}
+/* theme: cream background, black type (overrides the earlier noir palette) */
+:root{--noir:#EDE7DC;--ivory:#161513;--ivmute:#6E6A63}
+.tile{background:#E2DBCF}
+/* title drop shadow — tweak these four values to control it */
+:root{--title-shadow-x:4px;--title-shadow-y:6px;--title-shadow-blur:10px;--title-shadow-color:rgba(22,21,19,.22)}
+.script{text-shadow:var(--title-shadow-x) var(--title-shadow-y) var(--title-shadow-blur) var(--title-shadow-color)}
+
+/* Anti / Amazon / Loewe openings */
+.amz .script{font-size:220px;top:320px}
+.anti .script{font-size:300px}
+
+/* homogeneous spacing everywhere: 10px outer frame, 6px between images */
+.spread{padding:10px;gap:6px}
+.spread img,.spread.w45 img,.spread.solo img{width:auto;height:1060px;max-width:947px;object-fit:contain}
+.film{left:10px;top:10px;width:1900px;height:1060px}
+.stage img{top:10px;width:800px;height:1060px}
+
+.lp .script{font-size:250px;top:300px}
+
+.mr .script{font-size:190px;top:320px}
+
+
+/* Titles — Billa Mount, sized per title to stay inside the cream panel.
+   Fixed widths and the default (centre) rotation point, so the editor, the arrival animation and the presentation all place the title at the same spot */
+.t1 .script{font-family:'Billa Mount',cursive;line-height:1.2;white-space:nowrap}
+.eg{position:relative;display:inline-block}
+.eg::after{content:'';position:absolute;left:.13em;top:.68em;width:.2em;height:.035em;background:currentColor;border-radius:1em;transform:rotate(40deg)}
+#acne .script{font-size:150px;width:946px;left:65px;top:489px}
+#hermes .script{font-size:210px;width:860px;left:106px;top:445px}
+#yp .script{font-size:146px;width:948px;left:50px;top:454px}
+#t1 .script{font-size:210px;width:845px;left:116px;top:465px}
+#anti .script{font-size:210px;width:637px;left:212px;top:485px}
+#amz .script{font-size:127px;width:954px;left:67px;top:498px}
+#loewe .script{font-size:210px;width:638px;left:236px;top:448px}
+#lp .script{font-size:181px;width:942px;left:84px;top:464px}
+#mr .script{font-size:131px;width:892px;left:100px;top:298px;line-height:1.15}
+#sd .script{font-size:157px;width:946px;left:69px;top:306px}
+#ca .script{font-size:133px;width:955px;left:76px;top:478px}
+/* Written-on titles: a cream veil, tilted with the title, shrinks toward the right and uncovers the title from left to right; then the title floats gently */
+.wbox{position:absolute;left:0;top:0;width:1110px;height:1080px;overflow:hidden}
+.wcover{position:absolute;left:28px;top:160px;width:1066px;height:480px;background:linear-gradient(90deg,rgba(237,231,220,0) 0%,#EDE7DC 12%);transform:translate(1300px,0) rotate(-12deg);animation:wipe1 2.4s cubic-bezier(.45,.1,.35,1) .3s both}
+@keyframes wipe1{from{transform:translate(0,0) rotate(-12deg)}to{transform:translate(1300px,0) rotate(-12deg)}}
+/* the veil does the arrival, so the title only floats */
+.t1 .script{animation:float1 4.5s ease-in-out 2.8s infinite alternate}
+#acne .wcover{left:25px;top:339px;width:1066px;height:480px}
+#hermes .wcover{left:66px;top:235px;width:980px;height:672px}
+#yp .wcover{left:10px;top:308px;width:1068px;height:467px}
+#t1 .wcover{left:76px;top:255px;width:965px;height:672px}
+#anti .wcover{left:172px;top:275px;width:757px;height:672px}
+#amz .wcover{left:27px;top:371px;width:1074px;height:406px}
+#loewe .wcover{left:196px;top:238px;width:758px;height:672px}
+#lp .wcover{left:44px;top:283px;width:1062px;height:579px}
+#mr .wcover{left:60px;top:167px;width:1012px;height:714px}
+#sd .wcover{left:29px;top:149px;width:1066px;height:502px}
+#ca .wcover{left:36px;top:345px;width:1075px;height:426px}
+
+#fp .script{font-size:161px;width:892px;left:87px;top:328px}
+#fp .wcover{left:47px;top:167px;width:1012px;height:708px}
+
+/* Intro */
+#intro .script{font-size:170px;width:1623px;left:136px;top:383px}
+#intro .wbox{width:1920px}
+#intro .wcover{left:96px;top:213px;width:1743px;height:544px;transform:translate(2100px,0) rotate(-12deg);animation:wipe0 2.8s cubic-bezier(.45,.1,.35,1) .3s both}
+@keyframes wipe0{from{transform:translate(0,0) rotate(-12deg)}to{transform:translate(2100px,0) rotate(-12deg)}}
+#intro .isub{position:absolute;left:0;top:900px;width:1920px;text-align:center;letter-spacing:.3em;text-transform:uppercase}
+
+/* Stickoo: app screens band, slow left-right pan */
+.strip{position:absolute;left:10px;top:140px;width:1900px;height:800px;overflow:hidden}
+.strip .pan{position:absolute;left:0;top:0;width:2710px;height:800px;transform:translate(0,0);animation:pan1 36s ease-in-out infinite alternate}
+@keyframes pan1{from{transform:translate(0,0)}to{transform:translate(-810px,0)}}
+
+</style></head>
+<body>
+<div id="viewport"><div id="deck">
+<section data-i="0" id="intro" class="t1 intro" data-transition="fade">
+<p class="script">Mathieu Missiaen</p>
+<div class="wbox"><div class="wcover"></div></div>
+<p class="sub isub">Portfolio 2026</p>
+
+</section>
+<section data-i="1" id="hermes" class="t1 hermes" data-transition="fade">
+<div class="side"></div>
+<div class="stage">
+<div class="in cropbox" style="left:0;top:10px;width:800px;height:1060px;;overflow:hidden"><img style="position:absolute;left:0;top:0;width:100%;height:100%;object-fit:cover;object-position:45.188% 0.448%;transform:scale(1.206);transform-origin:45.188% 0.448%"  src="media/2089ecc19fb588a1b8b237da3aaa697b.jpg" alt="Hermès window — hourglass" data-crop="1.206 45.188% 0.448%"></div>
+</div>
+<p class="script" aria-label="Hermès">Herm<span class="eg">e</span>s</p>
+<div class="wbox"><div class="wcover"></div></div>
+
+</section>
+<section data-i="2" id="om-hermes" class="t1 page" data-transition="fade">
+<img class="mos" src="media/29d432c3cda1b74136cc46e7252f31ef.jpg" alt="Hermès — column" style="left:10px;top:206px;width:435.9px;height:668px">
+<img class="mos" src="media/5dfeeb810ac20c10a1f046a0c6c60dcb.jpg" alt="Hermès — capital" style="left:451.9px;top:206px;width:444.9px;height:668px">
+<img class="mos" src="media/be37d6e54c233a026a56c893ab3a7374.jpg" alt="Hermès — bag" style="left:902.8px;top:206px;width:1007.2px;height:668px">
+
+</section>
+<section data-i="3" id="hermes-p2" class="t1 page" data-transition="fade">
+<img class="mos" src="media/4550084b22ab13b63efc64264c9c49ff.jpg" alt="Hermès — stack" style="left:165.0px;top:10.0px;width:601.1px;height:1060.0px">
+<img class="mos" src="media/e5e25ec507c6c7cc7ec4b00b498751c5.jpg" alt="Hermès — red" data-crop="1 0% 50%" style="object-position:0% 50%;left:772.1px;top:10.0px;width:983.0px;height:1060.0px">
+
+</section>
+<section data-i="4" id="hermes-p3" class="t1 page" data-transition="fade">
+<img class="mos" src="media/107951d94f42547d23bfc15e64535f03.jpg" alt="Hermès — polygon shoes" style="left:10.0px;top:10.0px;width:1276.6px;height:527.0px;object-position:center 56%">
+<img class="mos" src="media/6db9108caf82b6c899de7ec2b79e4bd4.jpg" alt="Hermès — polygon volumes" style="left:10.0px;top:543.0px;width:1276.6px;height:527.0px;object-position:center 56%">
+<img class="mos" src="media/8b56a41ae2650db91f0452834e2c1ebd.jpg" alt="Hermès — facade" style="left:1292.6px;top:10.0px;width:617.4px;height:436.6px">
+<img class="mos" src="media/8878afe0e569434558abb4da393aeac0.jpg" alt="Hermès — polygon chairs" style="left:1292.6px;top:452.6px;width:617.4px;height:617.4px;object-position:center 62%">
+
+</section>
+<section data-i="5" id="hermes-p4" class="t1 page" data-transition="fade">
+<img class="mos" src="media/6fdc3756376f8b6a34d8b3e8d9a2d779.jpg" alt="Hermès — striped window" style="object-position:50% 24.295%;left:10.0px;top:36.2px;width:1339.8px;height:1007.6px;object-position:center 25%" data-crop="1 50% 24.295%">
+<img class="mos" src="media/2089ecc19fb588a1b8b237da3aaa697b.jpg" alt="Hermès — glass sphere" style="left:1355.8px;top:36.2px;width:554.2px;height:1007.6px">
+
+</section>
+<section data-i="6" id="hermes-p5" class="t1 page" data-transition="fade">
+<img class="mos" src="media/aa104f21c87762d5ffd1e07c291610d6.jpg" alt="Hermès window — chrome tower on stripes" style="left:10.0px;top:67.9px;width:629.3px;height:944.2px">
+<img class="mos" src="media/f7018e9c770734a335349d11caa1ebb2.jpg" alt="Hermès window — chrome detail" style="left:645.3px;top:67.9px;width:629.3px;height:944.2px">
+<img class="mos" src="media/e2054b7c17d4c1abe54ae2fa252e2c57.jpg" alt="Hermès window — chrome spinning top" style="left:1280.6px;top:67.9px;width:629.4px;height:944.2px">
+
+</section>
+<section data-i="7" id="hermes-film" class="t1 page" data-transition="fade">
+<video src="media/f42c30d04e78a0019d3b35e9b146c145.mp4" poster="media/3cc1553886b19f1be43ab8b633341b27.jpg" muted loop playsinline preload="auto" class="mos" style="left:10px;top:10.0px;width:1273px;height:716.0px"></video>
+<img class="mos" src="media/20422005c39086f206ec0144667c9e35.jpg" alt="Hermès — leather" style="left:10px;top:732.0px;width:633px;height:338.0px">
+<img class="mos" src="media/b5b11a81e11f1486414a19524317aeea.jpg" alt="Hermès — zip detail" style="left:649px;top:732.0px;width:634px;height:338.0px">
+<img class="mos" src="media/23fb7df5af5513c309f177065a37a940.jpg" alt="Hermès — strap detail" style="left:1289px;top:10.0px;width:621px;height:349.3px">
+<img class="mos" src="media/921d2e8f8b0f0919b4eda7ffcf458331.jpg" alt="Hermès — woven strap" style="left:1289px;top:365.3px;width:621px;height:349.3px">
+<img class="mos" src="media/2611361e722de23636663b39fe7e1c6a.jpg" alt="Hermès — bag in the sky" style="left:1289px;top:720.7px;width:621px;height:349.3px">
+
+</section>
+<section data-i="8" id="yp" class="t1 yp" data-transition="fade">
+<div class="side"></div>
+<div class="stage">
+<img class="in" src="media/f55ddfbfaec3e28552a9d5c48370414b.jpg" alt="Y/Project collage, close-up">
+</div>
+<p class="script">Y/Project</p>
+<div class="wbox"><div class="wcover"></div></div>
+
+</section>
+<section data-i="9" id="yp-p1" class="t1 page" data-transition="fade">
+<img class="mos" src="media/7c567d930de915c970559e47f1b25f6c.jpg" alt="Y/Project — Collage close-up" style="left:10px;top:10px;width:620px;height:1060px"><img class="mos" src="media/68486b145e8cbacafec664be4d007639.jpg" alt="Y/Project — Browns façade, front" style="left:636px;top:10px;width:660px;height:527px"><img class="mos" src="media/ba415256a2873f2065ebf22bf5bba106.jpg" alt="Y/Project — Browns window" style="left:636px;top:543px;width:660px;height:527px"><img class="mos" src="media/fe8c452ac18e852ba639dcbd15aa1b60.jpg" alt="Y/Project — Y/Project door" style="left:1302px;top:10px;width:608px;height:1060px">
+
+</section>
+<section data-i="10" id="om-dark" class="t1 page" data-transition="fade"><img class="mos" src="media/c73f31a80c0e9f7c38d8dcbe0799fd96.jpg" alt="Dark objects" style="left:10px;top:10px;width:1214px;height:1060px"><img class="mos" src="media/18c6c42efefdb25642ff4a4c70922c50.jpg" alt="Sculpture worn as jewellery, front" style="left:1230px;top:10px;width:680px;height:527px"><img class="mos" src="media/0e3c61a05f2c7f3b1e49ab80382508bb.jpg" alt="Sculpture worn as jewellery, profile" style="left:1230px;top:543px;width:680px;height:527px">
+
+</section>
+<section data-i="11" id="acne" class="t1 acne" data-transition="fade">
+<div class="side"></div>
+<div class="stage">
+<img class="in" src="media/740b7f61a7d47d3ec1714774dddc8ef0.jpg" alt="Acne Paper — Stockholm window">
+</div>
+<p class="script">Acne Paper</p>
+<div class="wbox"><div class="wcover"></div></div>
+
+</section>
+<section data-i="12" id="acne-process" class="t1 page" data-transition="fade">
+<img class="mos" src="media/ee761b7a4f08c80414e4bbd7c5a6485e.jpg" alt="Acne Paper process — Shape studies in Houdini" style="left:10.0px;top:12.6px;width:833.1px;height:622.8px">
+<video src="media/ee364ebbbc6c9992981c3b31f094c766.mp4" poster="media/43d339e6428daf127cf0e65959fce078.jpg" muted loop playsinline preload="auto" class="mos" style="left:849.1px;top:12.6px;width:622.8px;height:622.8px"></video>
+<img class="mos" src="media/f0136165d5bcaf9b4c31b1ef44eb459d.jpg" alt="Acne Paper process — Real paper, A1 print test" style="left:1477.9px;top:12.6px;width:432.1px;height:622.8px">
+<img class="mos" src="media/f6ee64a4e589adfbf3579f54e94eca74.jpg" alt="Acne Paper process — In-situ mock-up of the windows" style="left:10.0px;top:641.4px;width:583.5px;height:426.1px">
+<video src="media/8fa60c029f89c38de991009cfe752dda.mp4" poster="media/e88cade5ff59ddfa4c70878a66b0578f.jpg" muted loop playsinline preload="auto" class="mos" style="left:599.5px;top:641.4px;width:363.1px;height:426.1px"></video>
+<img class="mos" src="media/a047f81ddfca5a1e28c657db4028ec45.jpg" alt="Acne Paper process — Paper material matched to the print" style="left:968.7px;top:641.4px;width:941.3px;height:426.1px">
+
+</section>
+<section data-i="13" id="acne-p1" class="t1 page" data-transition="fade">
+<img class="mos" src="media/14ad4c8fb2c90ee13410d3d0c8a9b086.jpg" alt="Acne Paper — Key visual, pink" style="left:10.0px;top:146.7px;width:629.3px;height:786.7px">
+<img class="mos" src="media/20a49ff60ff5292ac1b06c8d5848656a.jpg" alt="Acne Paper — Detail" style="left:645.3px;top:146.7px;width:629.3px;height:786.7px">
+<img class="mos" src="media/3e401497b3889ff2ac0e322f8401a9b6.jpg" alt="Acne Paper — Key visual, white" style="left:1280.7px;top:146.7px;width:629.3px;height:786.7px">
+
+</section>
+<section data-i="14" id="acne-p2" class="t1 page" data-transition="fade">
+<div class="spread w45"><img src="media/578f9b3bb673f9fb63fda8d2af6353e6.jpg" alt="Acne Paper — Tokyo window"><img src="media/2dfa0168aa3dc7658ac6cb191796de27.jpg" alt="Acne Paper — New York window"></div>
+
+</section>
+<section data-i="15" id="acne-p3" class="t1 page" data-transition="fade">
+<div class="spread w45"><img src="media/0e774cdb15d0c954c33d46028159fb04.jpg" alt="Acne Paper — West Hollywood window"><img src="media/66de00831ab4d527989984d733e8f318.jpg" alt="Acne Paper — Seoul window"></div>
+
+</section>
+<section data-i="16" id="mr" class="t1 mr" data-transition="fade">
+<div class="side"></div>
+<div class="stage"><img class="in" src="media/1dcbd4f53e4b32336d72596f0cccbeb2.jpg" alt="Material research — glass"></div>
+<p class="script">Material<br>&nbsp;&nbsp;&nbsp;Library<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&amp; Objects</p>
+<div class="wbox"><div class="wcover"></div></div>
+
+</section>
+<section data-i="17" id="mr-p1" class="t1 page" data-transition="fade">
+<img class="mos" src="media/fa6cdf774c56f104cae9e6008f6d2f4c.jpg" alt="Material art direction — bubbles" style="left:51.7px;top:10.0px;width:429.1px;height:538.3px">
+<img class="mos" src="media/3e04168c638b07d2c21c459d96914c87.jpg" alt="Material art direction — sole" style="left:486.8px;top:10.0px;width:421.5px;height:538.3px">
+<img class="mos" src="media/86ddfde3200c5152e39fcf79443add98.jpg" alt="Material art direction — glasscolor" style="left:914.3px;top:10.0px;width:431.8px;height:538.3px">
+<img class="mos" src="media/7cbc106a8154bf7c77f03e650904e180.jpg" alt="Material art direction — mask" style="left:1352.0px;top:10.0px;width:516.3px;height:538.3px">
+<img class="mos" src="media/b1455cc1b0acdeae0da6d6bd980c0eca.jpg" alt="Material art direction — bowl" style="left:51.7px;top:554.3px;width:290.3px;height:515.7px">
+<img class="mos" src="media/555e69688b349f0efc2c3ba7e9c33071.jpg" alt="Material art direction — tubes" style="left:348.0px;top:554.3px;width:501.2px;height:515.7px">
+<img class="mos" src="media/6d32ebde12a70459aafe7d529172f467.jpg" alt="Material art direction — table" style="left:855.2px;top:554.3px;width:506.4px;height:515.7px">
+<img class="mos" src="media/8ca591de8248ab9b1d5c6582a7522aac.jpg" alt="Material art direction — masks" style="left:1367.6px;top:554.3px;width:500.7px;height:515.7px">
+
+</section>
+<section data-i="18" id="sd-p1" class="t1 page" data-transition="fade">
+<img class="mos" src="media/f84e1660105328491b1ab0949eb38dfd.jpg" alt="Set design — fragrance" style="left:206.2px;top:10.0px;width:707.3px;height:1060.0px">
+<img class="mos" src="media/2110776a2e3b3357b15ea849dc91d056.jpg" alt="Set design — lipsticks" style="left:919.5px;top:10.0px;width:794.3px;height:1060.0px">
+
+</section>
+<section data-i="19" id="mr-p3" class="t1 page" data-transition="fade">
+<img class="mos" src="media/f220cb353309e5c9ef97c8d0874954d5.jpg" alt="Material art direction — 3D print" style="left:10.0px;top:204.0px;width:448.1px;height:671.9px">
+<img class="mos" src="media/f2f0dd81ab1fde95be29044468278fc1.jpg" alt="Material art direction — paint" style="left:464.1px;top:204.0px;width:448.4px;height:671.9px">
+<img class="mos" src="media/fe4af85271b8707de84858df80385f86.jpg" alt="Material art direction — Chanel compact in black lacquer" style="left:918.5px;top:204.0px;width:448.0px;height:671.9px">
+<img class="mos" src="media/47c10bacb1d47f80193615a06388d07a.jpg" alt="Material art direction — lipsticks in ice" style="left:1372.5px;top:204.0px;width:537.5px;height:671.9px">
+
+</section>
+<section data-i="20" id="sd-p2" class="t1 page" data-transition="fade">
+<img class="mos" src="media/f15374651e4c9acb92986074ef421807.jpg" alt="Set design — 3D print textures" style="left:10.0px;top:135.6px;width:539.4px;height:808.8px">
+<img class="mos" src="media/c18e89b3ddebd8864d16536f8b214053.jpg" alt="Set design — games" style="left:555.4px;top:135.6px;width:539.7px;height:808.8px">
+<img class="mos" src="media/b6f4ac6d511f98cdb43a464855072811.jpg" alt="Set design — lip liner" style="left:1101.2px;top:135.6px;width:808.8px;height:808.8px">
+
+</section>
+<section data-i="21" id="mr-p5" class="t1 page" data-transition="fade">
+<img class="mos" src="media/6f5d2cbef3c0e47278ace8816fe0af4a.jpg" alt="Material — pink glossy sculpture" style="left:10.0px;top:149.4px;width:586.0px;height:781.3px">
+<img class="mos" src="media/b47d7b57a15c584a3028fc6478e49b0c.jpg" alt="Material — chrome sculpture" style="left:602.0px;top:149.4px;width:520.7px;height:781.3px">
+<img class="mos" src="media/3837517e4ed033af6dbdf6200f2de837.jpg" alt="Material — wavy mirror metal" style="left:1128.7px;top:149.4px;width:781.3px;height:781.3px">
+
+</section>
+<section data-i="22" id="mr-p4" class="t1 page" data-transition="fade">
+<img class="mos" src="media/f29b5d1a5e951fe933464049329fe170.jpg" alt="Material art direction — glass sphere in water" style="left:10px;top:10px;width:1900px;height:1060px">
+
+</section>
+<section data-i="23" id="sd-p3" class="t1 page" data-transition="fade">
+<img class="mos" src="media/80babd948ee7cb4db84d3ccfb4b3a119.jpg" alt="Set design — rings" style="left:10px;top:135px;width:1080.1px;height:810.1px">
+<img class="mos" src="media/190ebfc53f3e108caebba084b0444350.jpg" alt="Set design — black weights on concrete" style="left:1096.1px;top:135px;width:813.9px;height:810.1px">
+
+</section>
+<section data-i="24" id="t1" class="t1" data-transition="fade">
+<div class="side"></div>
+<div class="stage">
+<img class="in" src="media/dc04f0e87b2a738dd989da29635845ae.jpg" alt="Kenzo Move Revolution">
+</div>
+<p class="script">Kenzo</p>
+<div class="wbox"><div class="wcover"></div></div>
+
+</section>
+<section data-i="25" id="kmr-p1" class="t1 page" data-transition="fade">
+<div class="spread"><img src="media/5a0955bf53a17acbf6e992cb392fc607.jpg" alt="Kenzo Move Revolution — full look"><img src="media/c9343ed41c98b182f0528bc50bd69477.jpg" alt="Kenzo Move Revolution — shoe detail"></div>
+
+</section>
+<section data-i="26" id="kmr-p3" class="t1 page" data-transition="fade">
+<div class="spread"><img src="media/a34bffdc614064e9ce763e8e5f42ae7d.jpg" alt="Kenzo Move Revolution — full look"><img src="media/b1efe7bf57a3854eab11c7607173a0c0.jpg" alt="Kenzo Move Revolution — shoe detail"></div>
+
+</section>
+<section data-i="27" id="kmr-p5" class="t1 page" data-transition="fade">
+<div class="spread"><img src="media/7891fc9b769418ace7bb9e9d37c60423.jpg" alt="Kenzo Move Revolution — full look"><img src="media/16f38e2ce7bbba881563ccd3f9ee96a9.jpg" alt="Kenzo Move Revolution — shoe detail"></div>
+
+</section>
+<section data-i="28" id="kmr-film" class="t1 page" data-transition="fade">
+<video src="media/3e912111c5a5efd54d25ac581aa52c79.mp4" poster="media/f78c1cc90247b8a5c48c41a1d6c7581d.jpg" muted loop playsinline preload="auto" class="film"></video>
+
+</section>
+<section data-i="29" id="kenzo-space" class="t1 page" data-transition="fade">
+<video src="media/282437addb5b54b950b3c6c16eb6ec66.mp4" poster="media/6edd58c75b66601d18949f03aa89fb88.jpg" muted loop playsinline preload="auto" class="mos" style="left:10px;top:10.0px;width:1273px;height:716.0px"></video>
+<img class="mos" src="media/b1446b882061fe99874bcf6d32118752.jpg" alt="Kenzo — still" style="left:10px;top:732.0px;width:633px;height:338.0px">
+<img class="mos" src="media/8943d73f5f7445272cd37b63c3efa504.jpg" alt="Kenzo — still" style="left:649px;top:732.0px;width:634px;height:338.0px">
+<img class="mos" src="media/ed859e5b7f37e50751ad3fb67c1fa934.jpg" alt="Kenzo — still" style="left:1289px;top:10.0px;width:621px;height:349.3px">
+<img class="mos" src="media/2c7f8b12b0852a2f8cffc2c215443416.jpg" alt="Kenzo — still" style="left:1289px;top:365.3px;width:621px;height:349.3px">
+<img class="mos" src="media/7015ee4ce0cacc9b08251801edba542d.jpg" alt="Kenzo — still" style="left:1289px;top:720.7px;width:621px;height:349.3px">
+
+</section>
+<section data-i="30" id="anti" class="t1 anti" data-transition="fade">
+<div class="side"></div>
+<div class="stage"><img class="in" src="media/07670f820e753cfe624f8cab18e814c5.jpg" alt=""></div>
+<p class="script">Anti</p>
+<div class="wbox"><div class="wcover"></div></div>
+
+</section>
+<section data-i="31" id="anti-p2" class="t1 page" data-transition="fade">
+<video src="media/4efc48b1161856910937746a1b1253fa.mp4" poster="media/cb939f0bab4048ee4814c7e0ebfcdf60.jpg" muted loop playsinline preload="auto" class="mos" style="left:10.0px;top:10.0px;width:470.5px;height:592.0px"></video>
+<video src="media/c02144fd002a14f2172bcc152c534f9b.mp4" poster="media/3599cf8ce5b674c45b950ac2947ab96f.jpg" muted loop playsinline preload="auto" class="mos" style="left:486.5px;top:10.0px;width:470.5px;height:592.0px"></video>
+<video src="media/98c938cc6b4e1134d5b61fe9a490c5ac.mp4" poster="media/ee8c897db3a47811ebb8d51bb5165d09.jpg" muted loop playsinline preload="auto" class="mos" style="left:963.0px;top:10.0px;width:470.5px;height:592.0px"></video>
+<video src="media/1a89539c3bcae67149f1cd2392375662.mp4" poster="media/6a1573b54eab2d097f1b193380888ea0.jpg" muted loop playsinline preload="auto" class="mos" style="left:1439.5px;top:10.0px;width:470.5px;height:592.0px"></video>
+<img class="mos" src="media/f011b75db4a15717b67533cb094dc6f8.jpg" alt="" style="left:10.0px;top:608.0px;width:311.7px;height:462.0px">
+<img class="mos" src="media/0e6aba7971eca6f1979e12a48fca902d.jpg" alt="" style="left:327.7px;top:608.0px;width:311.7px;height:462.0px">
+<img class="mos" src="media/c2686a0ec9122289cc28577768e84663.jpg" alt="" style="left:645.3px;top:608.0px;width:311.7px;height:462.0px">
+<img class="mos" src="media/145af90dc979b6d52585fad3d31939fa.jpg" alt="" style="left:963.0px;top:608.0px;width:311.7px;height:462.0px">
+<img class="mos" src="media/625cb132323400c1d7f360cb2d605cfd.jpg" alt="" style="left:1280.7px;top:608.0px;width:311.7px;height:462.0px">
+<img class="mos" src="media/ad4a8c020cf53b16ab0542591e1ccb55.jpg" alt="" style="left:1598.3px;top:608.0px;width:311.7px;height:462.0px">
+
+</section>
+<section data-i="32" id="amz" class="t1 amz" data-transition="fade">
+<div class="side"></div>
+<div class="stage"><img class="in" src="media/b26c711fb4dd2e8f726b435fe68c91b1.jpg" alt=""></div>
+<p class="script">Amazon Prime</p>
+<div class="wbox"><div class="wcover"></div></div>
+
+</section>
+<section data-i="33" id="amz-p1" class="t1 page" data-transition="fade">
+<img class="mos" src="media/f811d997043d9b940d239120ce7cedfb.jpg" alt="" style="left:10.0px;top:10.0px;width:745.3px;height:527.0px">
+<img class="mos" src="media/b182b59fbd21104777ef9343cb52be2c.jpg" alt="" style="left:761.3px;top:10.0px;width:397.5px;height:527.0px">
+<img class="mos" src="media/39aeb74520a7a095788f4c2e5decce19.jpg" alt="" style="left:1164.7px;top:10.0px;width:745.3px;height:527.0px">
+<img class="mos" src="media/82aea080e82237d44bbc7d39419079cc.jpg" alt="" style="left:10.0px;top:543.0px;width:745.3px;height:527.0px">
+<img class="mos" src="media/480c366e257a36eb347c8ac61e8e4ee0.jpg" alt="" style="left:761.3px;top:543.0px;width:397.5px;height:527.0px">
+<img class="mos" src="media/152c90667cf247fc869c9c05f31d55e1.jpg" alt="" style="left:1164.7px;top:543.0px;width:745.3px;height:527.0px">
+
+</section>
+<section data-i="34" id="amz-p2" class="t1 page" data-transition="fade">
+<img class="mos" src="media/162670a46ecc70014d7865d0c042b19e.jpg" alt="" style="left:10.0px;top:10.0px;width:745.3px;height:522.3px">
+<img class="mos" src="media/31055ba55d6854ce16c73c26b4c9900a.jpg" alt="" style="left:761.3px;top:10.0px;width:397.5px;height:522.3px">
+<img class="mos" src="media/28001dbd42fd39f5726260192d2793fb.jpg" alt="" style="left:1164.7px;top:10.0px;width:745.3px;height:522.3px">
+<img class="mos" src="media/ba1a5627e2cac5b1bcbbbf00ec3b3383.jpg" alt="" style="left:10.0px;top:538.3px;width:388.3px;height:531.7px">
+<img class="mos" src="media/10d5b11c324c96c3199eb74335436ea5.jpg" alt="" style="left:404.3px;top:538.3px;width:388.3px;height:531.7px">
+<img class="mos" src="media/cb5c601671a1aa88ceed914be4544665.jpg" alt="" style="left:798.5px;top:538.3px;width:355.5px;height:531.7px">
+<img class="mos" src="media/3036840d35b45b18693d37cf0935003b.jpg" alt="" style="left:1160.0px;top:538.3px;width:355.5px;height:531.7px">
+<img class="mos" src="media/18030e69385781016c46c813f37021cf.jpg" alt="" style="left:1521.5px;top:538.3px;width:388.5px;height:531.7px">
+
+</section>
+<section data-i="35" id="loewe" class="t1 loewe" data-transition="fade">
+<div class="side"></div>
+<div class="stage"><video src="media/76329a32e433e2819e91638a5acc1201.mp4" poster="media/1e7c112c3b6a473ea90ceaf896df005a.jpg" muted loop playsinline preload="auto" class="in"></video></div>
+<p class="script">Loewe</p>
+<div class="wbox"><div class="wcover"></div></div>
+
+</section>
+<section data-i="36" id="loewe-p1" class="t1 page" data-transition="fade">
+<video src="media/e1dbcb49c3bedfc1e20324e01d0471e6.mp4" poster="media/8d12189e8207ee73bd8acd1c371c3ceb.jpg" muted loop playsinline preload="auto" class="mos" style="left:59.6px;top:10.0px;width:596.2px;height:1060.0px"></video>
+<video src="media/a5367801eaed13f824153c107c208f45.mp4" poster="media/41ea215bcf55b434a9e34ad92b26c594.jpg" muted loop playsinline preload="auto" class="mos" style="left:661.9px;top:10.0px;width:596.2px;height:1060.0px"></video>
+<video src="media/543a3eb94e786707dfeca9ba7c2eef00.mp4" poster="media/65bc31251f25300fe8dbf3517dde307d.jpg" muted loop playsinline preload="auto" class="mos" style="left:1264.1px;top:10.0px;width:596.2px;height:1060.0px"></video>
+
+</section>
+<section data-i="37" id="loewe-p2" class="t1 page" data-transition="fade">
+<video src="media/9e1c3361067f4fdceaf4b7d8f114d6d0.mp4" poster="media/bfb2f366147e31956d06367032de9ad0.jpg" muted loop playsinline preload="auto" class="mos" style="left:109.0px;top:10.0px;width:848.0px;height:1060.0px"></video>
+<video src="media/3ec1930cdb64d0f74629abe7272b4ea2.mp4" poster="media/5114bb142f820f3d68610a445a0385a9.jpg" muted loop playsinline preload="auto" class="mos" style="left:963.0px;top:10.0px;width:848.0px;height:1060.0px"></video>
+
+</section>
+<section data-i="38" id="lp" class="t1 lp" data-transition="fade">
+<div class="side"></div>
+<div class="stage"><img class="in" src="media/1117ae8839b363d60b10297f8dedb7cc.jpg" alt="La Prairie — golden sphere"></div>
+<p class="script">La Prairie</p>
+<div class="wbox"><div class="wcover"></div></div>
+
+</section>
+<section data-i="39" id="lp-p2" class="t1 page" data-transition="fade">
+<img class="mos" src="media/b85bfc00ae906fd5f8e59ea5e8cdd039.jpg" alt="La Prairie — face" style="left:10.0px;top:10px;width:672.6px;height:1060px">
+<img class="mos" src="media/56d4799ce1aef4eb0faa0c74dfe31357.jpg" alt="La Prairie — expo" style="left:688.6px;top:10px;width:1221.4px;height:1060px">
+
+</section>
+<section data-i="40" id="lp-p1" class="t1 page" data-transition="fade">
+<img class="mos" src="media/1291fab458288add8447ff15d6f33875.jpg" alt="La Prairie — cracks" style="left:10px;top:92.6px;width:608.9px;height:894.8px">
+<img class="mos" src="media/2b71149ad1709e6a5de99578f0338efd.jpg" alt="La Prairie — spheres" style="left:624.9px;top:92.6px;width:608px;height:894.8px">
+<img class="mos" src="media/4bd1aa464c5045ff9cae00bda1b44b31.jpg" alt="La Prairie — sturgeon" style="left:1238.9px;top:92.6px;width:671.1px;height:894.8px">
+
+</section>
+<section data-i="41" id="fp" class="t1 fp" data-transition="fade">
+<div class="side"></div>
+<div class="stage"><img class="in" src="media/b3c970ac940a234ebbe3aeb9784a0d16.jpg" alt="Poster — 고요한 밤"></div>
+<p class="script">Font<br>&nbsp;&nbsp;&nbsp;&amp; Poster</p>
+<div class="wbox"><div class="wcover"></div></div>
+
+</section>
+<section data-i="42" id="fp-p2" class="t1 page" data-transition="fade">
+<img class="mos" src="media/6abf011a129c7192ebbd0fa4ccf8373e.jpg" alt="Poster — Une bouteille à la mer" style="left:10.0px;top:144.3px;width:621.6px;height:791.5px">
+<img class="mos" src="media/7bc3eba2be3bc87bc1a861e74d20d3bf.jpg" alt="Poster — Allergy-Friendly Feast" style="left:637.6px;top:144.3px;width:633.2px;height:791.5px">
+<img class="mos" src="media/b3c970ac940a234ebbe3aeb9784a0d16.jpg" alt="Poster — 고요한 밤" style="left:1276.8px;top:144.3px;width:633.2px;height:791.5px">
+
+</section>
+<section data-i="43" id="fp-p3" class="t1 page" data-transition="fade">
+<img class="mos" src="media/d3395365eb7e1e217a40e10f83e56e9f.png" alt="Font — chrome calligraphic logo" style="left:301.0px;top:10.0px;width:1318.1px;height:509.4px">
+<img class="mos" src="media/c2cd11a9e98d113537c3791113f5de42.jpg" alt="NEWBEAT — album covers" style="left:10.0px;top:525.4px;width:544.6px;height:544.6px">
+<video src="media/7dd44f91cf2c830e9cde2c2403afa9bd.mp4" poster="media/6915aaf3e5152cadc29e2f8d79c450b5.jpg" muted loop playsinline preload="auto" class="mos" style="left:560.6px;top:525.4px;width:544.6px;height:544.6px"></video>
+<img class="mos" src="media/2b504be5d4577e13ad6594d76ef86848.jpg" alt="NEWBEAT — showcase stage" style="left:1111.2px;top:525.4px;width:798.8px;height:544.6px">
+
+</section>
+<section data-i="44" id="fp-p4" class="t1 page" data-transition="fade">
+<img class="mos" src="media/6e2d5245af8569c0fa2161836feddca9.jpg" alt="Princess=Kiss — lipstick, three frames" style="left:190.3px;top:10.0px;width:593.0px;height:1060.0px">
+<video src="media/3788a1e1d842b19f3a288eb2897b9c0a.mp4" poster="media/2f1bac588eb8d050b7b0bbb992e0543d.jpg" muted loop playsinline preload="auto" class="mos" style="left:789.3px;top:10.0px;width:940.5px;height:705.4px"></video>
+<img class="mos" src="media/778e79f3e0a37d29bbc7e1e3843faaf0.jpg" alt="Princess=Kiss — Royal Kit" style="left:789.3px;top:721.4px;width:467.3px;height:348.6px">
+<img class="mos" src="media/6131c4d963a5dc13e0d8dad353808397.jpg" alt="Princess=Kiss — Magic Mirror Balm" style="left:1262.6px;top:721.4px;width:467.2px;height:348.6px">
+
+</section>
+<section data-i="45" id="ca" class="t1 ca" data-transition="fade">
+<div class="side"></div>
+<div class="stage"><video src="media/b22e455205b898a828260930d6ab73af.mp4" poster="media/6e5e0db4efb9ed2735a75209ffa27969.jpg" muted loop playsinline preload="auto" class="in"></video></div>
+<p class="script">Creative App</p>
+<div class="wbox"><div class="wcover"></div></div>
+
+</section>
+<section data-i="46" id="ca-p1" class="t1 page" data-transition="fade">
+<video src="media/ecf5b3dd9bc15399c227371ae8567510.mp4" poster="media/0d55b647740f811304d85df3aca553f4.jpg" muted loop playsinline preload="auto" class="mos" style="left:10.0px;top:146.5px;width:629.6px;height:787.0px"></video>
+<video src="media/a5eebfcf2e2107a2f9aa82577c4f3a89.mp4" poster="media/eed18129ae0ef9285e558c760792a245.jpg" muted loop playsinline preload="auto" class="mos" style="left:645.6px;top:146.5px;width:628.8px;height:787.0px"></video>
+<video src="media/75623cf828b1cbf61dd533df0a8af385.mp4" poster="media/d80317202fe5e844dc74e2406b3fd90a.jpg" muted loop playsinline preload="auto" class="mos" style="left:1280.4px;top:146.5px;width:629.6px;height:787.0px"></video>
+
+</section>
+<section data-i="47" id="ca-p2" class="t1 page" data-transition="fade">
+<video src="media/aebed64cdb6841a0afd17a706e658559.mp4" poster="media/f660da959b961d451a4f3c910b0dcea1.jpg" muted loop playsinline preload="auto" class="mos" style="left:10px;top:39.8px;width:1002.3px;height:1000.3px"></video>
+<video src="media/b9d300f6e0c991a968cde28ee2447e39.mp4" poster="media/4d61e01a6438482361ca189f68dbb2f7.jpg" muted loop playsinline preload="auto" class="mos" style="left:1018.3px;top:39.8px;width:891.7px;height:1000.3px"></video>
+
+</section>
+<section data-i="48" id="ca-p4" class="t1 page" data-transition="fade">
+<video src="media/ea5e0824072110c1a15926ea78b7df76.mp4" poster="media/39170add4b83c0bfd5e02946e455399e.jpg" muted loop playsinline preload="auto" class="mos" style="left:125.3px;top:10px;width:842.6px;height:1060px"></video>
+<video src="media/c184bb5a86ad80f68d7884e1c80fecd1.mp4" poster="media/39b73b5fd17189d1fb4170b11163b765.jpg" muted loop playsinline preload="auto" class="mos" style="left:973.8px;top:10px;width:820.9px;height:1060px"></video>
+
+</section>
+<section data-i="49" id="ca-p6" class="t1 page" data-transition="fade">
+<video src="media/d0e68662d0b8ae635cc6c255f73d6b7f.mp4" poster="media/ab7e18093c3ed05415a95955a5c719d3.jpg" muted loop playsinline preload="auto" class="mos" style="left:10.0px;top:63.6px;width:1092.6px;height:952.7px"></video>
+<video src="media/1c8e06a7a7cda475e705565c8324a40f.mp4" poster="media/1138253d462c1c772f6f9fd555d6488e.jpg" muted loop playsinline preload="auto" class="mos" style="left:1108.6px;top:63.6px;width:801.4px;height:952.7px"></video>
+
+</section>
+</div></div>
+<div id="hud"></div>
+<div id="help">← → pour naviguer · F pour le plein écran</div>
+<script>
+(function(){
+  var slides=[].slice.call(document.querySelectorAll('#deck>section'));
+  var deck=document.getElementById('deck'), hud=document.getElementById('hud');
+  var cur=0;
+  function fit(){
+    var s=Math.min(window.innerWidth/1920, window.innerHeight/1080);
+    deck.style.transform='scale('+s+')';
+  }
+  function show(n){
+    n=Math.max(0,Math.min(slides.length-1,n));
+    slides.forEach(function(el,i){
+      var on=i===n;
+      el.classList.toggle('on',on);
+      el.querySelectorAll('video').forEach(function(v){
+        if(on){ try{v.currentTime=0;}catch(e){} var p=v.play(); if(p&&p.catch)p.catch(function(){}); }
+        else v.pause();
+      });
+    });
+    cur=n; hud.textContent=(n+1)+' / '+slides.length;
+    if(history.replaceState) history.replaceState(null,'','#'+(n+1));
+    // warm the next slide's videos
+    var nx=slides[n+1]; if(nx) nx.querySelectorAll('video').forEach(function(v){v.preload='auto';});
+  }
+  function fs(){
+    var d=document.documentElement;
+    if(!document.fullscreenElement && !document.webkitFullscreenElement){
+      (d.requestFullscreen||d.webkitRequestFullscreen).call(d);
+    } else {
+      (document.exitFullscreen||document.webkitExitFullscreen).call(document);
+    }
+  }
+  document.addEventListener('keydown',function(e){
+    var k=e.key;
+    if(k==='ArrowRight'||k==='ArrowDown'||k===' '||k==='PageDown'||k==='Enter'){e.preventDefault();show(cur+1);}
+    else if(k==='ArrowLeft'||k==='ArrowUp'||k==='PageUp'||k==='Backspace'){e.preventDefault();show(cur-1);}
+    else if(k==='Home'){show(0);} else if(k==='End'){show(slides.length-1);}
+    else if(k==='f'||k==='F'){fs();}
+  });
+  document.addEventListener('click',function(e){
+    if(e.clientX < window.innerWidth*0.25) show(cur-1); else show(cur+1);
+  });
+  var t; document.addEventListener('mousemove',function(){document.body.classList.add('hud');clearTimeout(t);t=setTimeout(function(){document.body.classList.remove('hud');},1500);});
+  setTimeout(function(){document.getElementById('help').style.opacity=0;},4000);
+  window.addEventListener('resize',fit); fit();
+  var h=parseInt((location.hash||'').slice(1),10); show(isNaN(h)?0:h-1);
+  window.addEventListener('hashchange',function(){var h=parseInt((location.hash||'').slice(1),10); if(!isNaN(h)&&h-1!==cur) show(h-1);});
+})();
+</script>
+</body></html>
