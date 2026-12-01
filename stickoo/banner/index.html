@@ -1,0 +1,64 @@
+<!doctype html><html lang="fr"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>Stickoo – bannière</title><body style="margin:0">
+<!-- Stickoo banner: paste this whole block into a "Custom Liquid" / "Custom HTML" section. Images and videos are hosted on mathieumissiaen.fr, nothing to upload. -->
+<link href="https://fonts.googleapis.com/css2?family=Varela+Round&family=Fredoka:wght@700&display=swap" rel="stylesheet">
+<style>
+.stkb{--bg:#1a0a38;position:relative;overflow:hidden;width:100%;min-height:clamp(560px,33vw,680px);font-family:'Varela Round',system-ui,sans-serif;color:#fff;background:radial-gradient(70% 100% at 70% 50%,#5d2aa0 0%,#331466 50%,var(--bg) 100%);box-sizing:border-box}
+.stkb *{box-sizing:border-box}
+.stkb-strip{position:absolute;left:0;top:50%;transform:translateY(-50%);width:100%;pointer-events:none}
+.stkb-track{display:flex;gap:clamp(18px,1.8vw,34px);width:max-content;align-items:center;animation:stkbScroll 60s linear infinite}
+.stkb-track video{flex:none;width:clamp(150px,10.5vw,210px);aspect-ratio:480/1040;object-fit:cover;border-radius:clamp(20px,1.5vw,28px);border:clamp(4px,.32vw,6px) solid rgba(255,255,255,.9);box-shadow:0 22px 44px rgba(10,0,30,.5);background:#2a0f57}
+.stkb-track video:nth-child(odd){transform:rotate(-3.5deg)}.stkb-track video:nth-child(even){transform:rotate(3deg)}
+@keyframes stkbScroll{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+.stkb-fade{position:absolute;inset:0;pointer-events:none;background:linear-gradient(90deg,var(--bg) 0%,var(--bg) 28%,rgba(26,10,56,.85) 40%,rgba(26,10,56,0) 58%)}
+.stkb-text{position:relative;z-index:1;max-width:min(680px,46%);padding:clamp(40px,4vw,72px) 0 clamp(40px,4vw,72px) clamp(24px,5.8vw,110px);display:flex;flex-direction:column;gap:clamp(14px,1.1vw,20px)}
+.stkb-logo{width:clamp(220px,17vw,320px);height:auto;margin-left:-12px;display:block}
+.stkb h2{margin:0;font-family:Fredoka,'Varela Round',sans-serif;font-weight:700;font-size:clamp(34px,3vw,58px);line-height:1.06;color:#fff}
+.stkb p{margin:0;font-size:clamp(16px,1.1vw,21px);line-height:1.45;color:#e9dcff}
+.stkb-btns{display:flex;gap:12px;flex-wrap:wrap}
+.stkb-btns a{text-decoration:none;padding:13px 24px;border-radius:14px;background:#fff;color:#331466;font-size:17px;font-weight:700;line-height:1}
+.stkb-btns a:hover{background:#ffd6f4}
+.stkb-tags{display:flex;gap:6px 20px;flex-wrap:wrap;font-size:15px;color:#e9dcff}
+@media (max-width:820px){
+  .stkb{min-height:0;padding-bottom:24px;display:flex;flex-direction:column}
+  .stkb-text{order:0}.stkb-strip{order:1}
+  .stkb-text{max-width:none;padding:36px 22px 8px;align-items:center;text-align:center}
+  .stkb-logo{margin-left:0}
+  .stkb-btns,.stkb-tags{justify-content:center}
+  .stkb-strip{position:relative;top:auto;transform:none;margin-top:18px}
+  .stkb-fade{display:none}
+}
+@media (prefers-reduced-motion:reduce){.stkb-track{animation-duration:120s}}
+</style>
+<section class="stkb" aria-label="Stickoo">
+  <div class="stkb-strip" aria-hidden="true">
+    <div class="stkb-track">
+      <video src="https://mathieumissiaen.fr/stickoo/assets/loop-reef.mp4" autoplay muted loop playsinline></video>
+      <video src="https://mathieumissiaen.fr/stickoo/assets/loop-home.mp4" autoplay muted loop playsinline></video>
+      <video src="https://mathieumissiaen.fr/stickoo/assets/loop-xmas.mp4" autoplay muted loop playsinline></video>
+      <video src="https://mathieumissiaen.fr/stickoo/assets/loop-mountain.mp4" autoplay muted loop playsinline></video>
+      <video src="https://mathieumissiaen.fr/stickoo/assets/loop-album.mp4" autoplay muted loop playsinline></video>
+      <video src="https://mathieumissiaen.fr/stickoo/assets/loop-cotton.mp4" autoplay muted loop playsinline></video>
+      <video src="https://mathieumissiaen.fr/stickoo/assets/loop-win.mp4" autoplay muted loop playsinline></video>
+      <video src="https://mathieumissiaen.fr/stickoo/assets/loop-ach.mp4" autoplay muted loop playsinline></video>
+      <video src="https://mathieumissiaen.fr/stickoo/assets/loop-reef.mp4" autoplay muted loop playsinline></video>
+      <video src="https://mathieumissiaen.fr/stickoo/assets/loop-home.mp4" autoplay muted loop playsinline></video>
+      <video src="https://mathieumissiaen.fr/stickoo/assets/loop-xmas.mp4" autoplay muted loop playsinline></video>
+      <video src="https://mathieumissiaen.fr/stickoo/assets/loop-mountain.mp4" autoplay muted loop playsinline></video>
+      <video src="https://mathieumissiaen.fr/stickoo/assets/loop-album.mp4" autoplay muted loop playsinline></video>
+      <video src="https://mathieumissiaen.fr/stickoo/assets/loop-cotton.mp4" autoplay muted loop playsinline></video>
+      <video src="https://mathieumissiaen.fr/stickoo/assets/loop-win.mp4" autoplay muted loop playsinline></video>
+      <video src="https://mathieumissiaen.fr/stickoo/assets/loop-ach.mp4" autoplay muted loop playsinline></video>
+    </div>
+  </div>
+  <div class="stkb-fade"></div>
+  <div class="stkb-text">
+    <img class="stkb-logo" src="https://mathieumissiaen.fr/stickoo/assets/logo-banner.webp" alt="Stickoo" width="900" height="503">
+    <h2>Des mots à collectionner,<br>dans 7 langues</h2>
+    <p>Écoute un mot, trouve la bonne image, gagne des stickers, avec de vraies voix.</p>
+    <div class="stkb-btns">
+      <a href="https://play.google.com/store/apps/details?id=paris.iolo.stickoo" target="_blank" rel="noopener">Google Play</a>
+      <a href="https://apps.apple.com/app/id6833900691" target="_blank" rel="noopener">App Store</a>
+    </div>
+    <div class="stkb-tags"><span>Sans pub</span><span>Sans achat intégré</span><span>Aucune donnée collectée</span><span>Hors ligne</span></div>
+  </div>
+</section>
