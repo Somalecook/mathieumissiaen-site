@@ -241,17 +241,17 @@ html{overflow-x:clip}
 <script>
 (function(){
   var layer=document.getElementById('sk-layer'); if(!layer) return;
-  var N=36, base='{{ROOT}}assets/sk/s', z=60, seed=7;
+  var N=56, base='{{ROOT}}assets/sk/s', z=60, seed=7;
   function rnd(){seed=(seed*16807)%2147483647;return (seed-1)/2147483646}
   function place(){
     layer.innerHTML='';
     var W=document.documentElement.clientWidth, H=Math.max(document.body.scrollHeight,document.documentElement.scrollHeight);
     layer.style.height=H+'px';
-    var mob=W<700, count=mob?Math.min(N,Math.round(H/260)):Math.min(N,Math.round(H/150));
+    var mob=W<700, count=mob?Math.round(H/186):Math.round(H/107);
     var order=[];for(var i=0;i<N;i++)order.push(i);
     for(i=N-1;i>0;i--){var j=Math.floor(rnd()*(i+1)),t=order[i];order[i]=order[j];order[j]=t}
     for(i=0;i<count;i++){
-      var size=Math.round((mob?58:86)+rnd()*(mob?34:70));
+      var k=rnd(), size=Math.round(mob?(40+Math.pow(k,1.6)*95):(56+Math.pow(k,1.6)*170));
       var side=i%2, x;
       if(mob){x=side?W-size*0.75-rnd()*30:-size*0.25+rnd()*30}
       else{var m=Math.max(120,(W-1100)/2);x=side?W-m+rnd()*(m-size*0.6)-size*0.3:rnd()*(m-size*0.4)-size*0.2;if(rnd()<.18)x=rnd()*(W-size)}
