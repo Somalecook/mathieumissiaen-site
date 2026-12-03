@@ -598,6 +598,7 @@
         (a.text ? '<p class="f-role">' + esc(a.text) + '</p>' : '') +
         '<span style="display:flex;gap:10px;flex-wrap:wrap"><a class="pill" href="' + esc(a.href) + '">' + esc(a.cta || 'Open →') + '</a>' + (a.more ? '<a class="pill" href="' + esc(a.more.href) + '">' + esc(a.more.label) + '</a>' : '') + '</span></div>' +
         '<a class="f-imgs quad" href="' + esc(a.href) + '" aria-label="' + esc(a.title) + '" style="--r:' + (a.carouselRatio || 0.8) + '"><span class="f-car">' + (a.carousel || []).map(function (src, n) {
+          if (/\.(mp4|webm)$/.test(src)) return '<video class="on" src="' + esc(src) + '"' + (a.poster ? ' poster="' + esc(a.poster) + '"' : '') + ' autoplay muted loop playsinline aria-label="' + esc(a.title) + '" style="width:100%;height:100%;object-fit:cover"></video>';
           return '<img' + (n ? ' loading="lazy"' : '') + ' class="' + (n ? '' : 'on') + '" src="' + esc(src) + '" alt="' + esc(a.title) + '">';
         }).join('') + '</span>' + (a.images || []).slice(0, 3).map(function (src) { return media(src); }).join('') + '</a></div></div></section>';
     }).join('');
