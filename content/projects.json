@@ -29,6 +29,106 @@
           "layout": "sequence",
           "images": [
             {
+              "src": "images/tal/43-mascle.mp4",
+              "title": "Mascle, loop",
+              "caption": "",
+              "tag": "",
+              "ratio": "858 / 960",
+              "bg": "#F2F0F0",
+              "poster": "images/tal/43-mascle.jpg"
+            },
+            {
+              "src": "images/tal/48-dot-cloud.jpg",
+              "title": "Dot cloud",
+              "caption": "",
+              "tag": "",
+              "ratio": "1 / 1",
+              "bg": "#000000"
+            },
+            {
+              "src": "images/tal/41-new-bubble.mp4",
+              "title": "New bubble",
+              "caption": "",
+              "tag": "",
+              "ratio": "676 / 840",
+              "bg": "#000000",
+              "poster": "images/tal/41-new-bubble.jpg"
+            },
+            {
+              "src": "images/tal/44-dots-pink.jpg",
+              "title": "Spikes, pink",
+              "caption": "",
+              "tag": "",
+              "ratio": "530 / 818",
+              "bg": "#000000"
+            },
+            {
+              "src": "images/tal/42-grimgeulja.mp4",
+              "title": "그림글자 Grimgeulja, loop",
+              "caption": "",
+              "tag": "",
+              "ratio": "744 / 960",
+              "bg": "#000000",
+              "poster": "images/tal/42-grimgeulja.jpg"
+            },
+            {
+              "src": "images/tal/49-ruffle.jpg",
+              "title": "Ruffle",
+              "caption": "",
+              "tag": "",
+              "ratio": "840 / 869",
+              "bg": "#000000"
+            },
+            {
+              "src": "images/tal/47-paint.jpg",
+              "title": "Paint",
+              "caption": "",
+              "tag": "",
+              "ratio": "653 / 852",
+              "bg": "#B08A5E"
+            },
+            {
+              "src": "images/tal/40-countdown.mp4",
+              "title": "Countdown",
+              "caption": "",
+              "tag": "",
+              "ratio": "9 / 16",
+              "bg": "#0B0B0B",
+              "poster": "images/tal/40-countdown.jpg"
+            },
+            {
+              "src": "images/tal/51-four-holes.jpg",
+              "title": "Four holes",
+              "caption": "",
+              "tag": "",
+              "ratio": "588 / 812",
+              "bg": "#000000"
+            },
+            {
+              "src": "images/tal/50-ruffle-checker.jpg",
+              "title": "Ruffle, checker",
+              "caption": "",
+              "tag": "",
+              "ratio": "863 / 861",
+              "bg": "#000000"
+            },
+            {
+              "src": "images/tal/45-scan-smile.jpg",
+              "title": "Scan, smile",
+              "caption": "",
+              "tag": "",
+              "ratio": "471 / 638",
+              "bg": "#26282C"
+            },
+            {
+              "src": "images/tal/46-scan-old-man.jpg",
+              "title": "Scan, old man",
+              "caption": "",
+              "tag": "",
+              "ratio": "452 / 606",
+              "bg": "#26282C"
+            },
+            {
               "src": "images/tal/30-picasso.jpg",
               "title": "Cat, after Picasso",
               "caption": "",

@@ -440,7 +440,7 @@
       var base = 0;
       var sections = (p.sections || []).map(function (s) { var h = sectionHTML(s, base); base += s.images.length; return h; }).join('');
       if (p.view === 'masonry') sections = '<section class="wrap" style="padding-bottom:120px"><div class="masonry">' + imgs.map(function (im, i) {
-        return '<figure class="tile"><button type="button" data-zoom="' + i + '" aria-label="Open ' + esc(plain(im.title) || p.title) + '" style="background:' + (im.bg || 'var(--panel)') + '"><img loading="lazy" src="' + im.src + '" alt="' + esc(plain(im.title) || plain(p.title)) + '"></button>' + (im.inset ? '<span class="inset-wrap">' + insetHTML(im) + '</span>' : '') + '</figure>';
+        return '<figure class="tile"><button type="button" data-zoom="' + i + '" aria-label="Open ' + esc(plain(im.title) || p.title) + '" style="background:' + (im.bg || 'var(--panel)') + '">' + (isVid(im.src) ? vidTag(im.src, im.poster, ' aria-label="' + esc(plain(im.title) || plain(p.title)) + '" style="aspect-ratio:' + esc(im.ratio || '4 / 5') + '"') : '<img loading="lazy" src="' + im.src + '" alt="' + esc(plain(im.title) || plain(p.title)) + '">') + '</button>' + (im.inset ? '<span class="inset-wrap">' + insetHTML(im) + '</span>' : '') + '</figure>';
       }).join('') + '</div></section>';
       var ch = p.chapters;
       var chapters = ch ? '<section style="background:' + ch.bg + ';color:' + ch.fg + ';--ch-line:' + ch.line + '"><div class="wrap" style="padding-block:96px 104px">' +
