@@ -5,11 +5,11 @@ import json, os, re, html
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(HERE)                       # .../stickoo
 SITE = 'https://mathieumissiaen.fr'
-LANGS = ['en', 'fr', 'es', 'ko', 'ja', 'zh']
-PATH = {'en': '', 'fr': 'fr/', 'es': 'es/', 'ko': 'ko/', 'ja': 'ja/', 'zh': 'zh/'}
-HREFLANG = {'en': 'en', 'fr': 'fr', 'es': 'es', 'ko': 'ko', 'ja': 'ja', 'zh': 'zh-Hans'}
-OGLOC = {'en': 'en_US', 'fr': 'fr_FR', 'es': 'es_ES', 'ko': 'ko_KR', 'ja': 'ja_JP', 'zh': 'zh_CN'}
-LABEL = {'en': 'EN', 'fr': 'FR', 'es': 'ES', 'ko': '한국어', 'ja': '日本語', 'zh': '中文'}
+LANGS = ['en', 'fr', 'es', 'ko', 'ja', 'zh', 'ar']
+PATH = {'en': '', 'fr': 'fr/', 'es': 'es/', 'ko': 'ko/', 'ja': 'ja/', 'zh': 'zh/', 'ar': 'ar/'}
+HREFLANG = {'en': 'en', 'fr': 'fr', 'es': 'es', 'ko': 'ko', 'ja': 'ja', 'zh': 'zh-Hans', 'ar': 'ar'}
+OGLOC = {'en': 'en_US', 'fr': 'fr_FR', 'es': 'es_ES', 'ko': 'ko_KR', 'ja': 'ja_JP', 'zh': 'zh_CN', 'ar': 'ar_AR'}
+LABEL = {'en': 'EN', 'fr': 'FR', 'es': 'ES', 'ko': '한국어', 'ja': '日本語', 'zh': '中文', 'ar': 'العربية'}
 PLAY = 'https://play.google.com/store/apps/details?id=paris.iolo.stickoo'
 APPSTORE = 'https://apps.apple.com/app/id6833900691'
 
@@ -25,7 +25,7 @@ def jsonld(L):
     app = {
         '@type': ['MobileApplication', 'VideoGame'], 'name': 'Stickoo', 'alternateName': ['Stickoo game', 'Stickoo app'], 'url': url,
         'genre': ['Educational game', 'Language learning game', 'Kids game'], 'gamePlatform': ['Android', 'iOS'], 'playMode': 'SinglePlayer',
-        'description': t('meta_desc', L), 'inLanguage': ['en', 'fr', 'es', 'ko', 'ja', 'zh'],
+        'description': t('meta_desc', L), 'inLanguage': ['en', 'fr', 'es', 'ko', 'ja', 'zh', 'ar'],
         'applicationCategory': 'EducationalApplication', 'applicationSubCategory': t('ld_subcat', L),
         'operatingSystem': 'Android, iOS', 'image': SITE + '/stickoo/assets/logo-kids.webp',
         'screenshot': [SITE + '/stickoo/assets/shot-%s.webp' % s for s in ('home', 'quiz', 'win', 'album', 'ach')],
@@ -69,6 +69,9 @@ for L in LANGS:
     page = tpl.replace('{{HEAD}}', head(L)).replace('{{LANG}}', HREFLANG[L]).replace('{{SWITCHER}}', switcher(L))
     page = page.replace('{{PLAY}}', PLAY).replace('{{APPSTORE}}', APPSTORE).replace('{{PRIVACY}}', '/stickoo/confidentialite.html')
     page = page.replace('{{ROOT}}', '/stickoo/')
+    if L == 'ar':
+        page = page.replace('<html lang="ar">', '<html lang="ar" dir="rtl">', 1)
+        page = page.replace('family=Baloo+2:wght@500;700;800&', 'family=Baloo+2:wght@500;700;800&family=Baloo+Bhaijaan+2:wght@500;700;800&', 1)
     page = page.replace('{{AUTOLANG}}', 'true' if L == 'en' else 'false')
     page = re.sub(r'\{\{([a-z0-9_]+)\}\}', lambda m: t(m.group(1), L), page)
     assert '{{' not in page, re.findall(r'\{\{[^}]*\}\}', page)[:5]

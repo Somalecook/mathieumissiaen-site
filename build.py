@@ -269,7 +269,7 @@ write('404.html', page('404.html', 'Page not found — ' + NAME, 'This page does
 
 # ---------- sitemap + robots ----------
 extra = []
-STK_LANGS = [('en', ''), ('fr', 'fr/'), ('es', 'es/'), ('ko', 'ko/'), ('ja', 'ja/'), ('zh-Hans', 'zh/')]
+STK_LANGS = [('en', ''), ('fr', 'fr/'), ('es', 'es/'), ('ko', 'ko/'), ('ja', 'ja/'), ('zh-Hans', 'zh/'), ('ar', 'ar/')]
 for rel in ['iologame/index.html', 'stickoo/index.html'] + ['stickoo/%sindex.html' % d for _, d in STK_LANGS if d] + ['stickoo/confidentialite.html']:
     if os.path.exists(os.path.join(ROOT, rel)):
         extra.append((rel.replace('index.html', ''), ('0.9' if rel == 'stickoo/index.html' else '0.8') if rel.endswith('index.html') else '0.4'))
