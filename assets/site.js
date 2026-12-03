@@ -510,6 +510,8 @@
       document.documentElement.style.setProperty('--bg', '#111110'); document.documentElement.style.setProperty('--fg', '#E9E8E4');
       document.documentElement.style.setProperty('--muted', '#9C9991'); document.documentElement.style.setProperty('--line', '#3A3936');
     }
+    function brandOf(f) { return (f.client || f.title || '').split(' — ')[0].replace(/^with /, ''); }
+    function withOf(f) { var p = (f.client || '').split(' — '); return p.length > 1 ? p.slice(1).join(' — ') : ''; }
     function draw() {
       var n = st.now, vertical = n.format === '4:5';
       var list = F.filter(function (f) { return st.k === 'all' || f.kind === st.k; });
@@ -519,13 +521,13 @@
       document.getElementById('app').innerHTML = header('film', site) +
         '<section class="wrap" style="padding-block:72px 48px;display:flex;justify-content:space-between;align-items:flex-end;gap:32px;flex-wrap:wrap"><h1 style="margin:0;font-family:var(--serif);font-weight:800;font-size:clamp(72px,12vw,200px);line-height:.82;text-transform:uppercase">Moving<br>image</h1></section>' +
         '<section class="wrap"><div class="stage-grid"><div class="player" style="' + (vertical ? 'aspect-ratio:4 / 5;height:min(78vh,760px);margin:0 auto;max-width:100%' : 'aspect-ratio:16 / 9;width:100%') + '">' + player + '</div>' +
-        '<div style="display:flex;flex-direction:column;gap:14px;padding-bottom:6px"><span style="font-family:var(--serif);font-weight:300;font-size:clamp(36px,3.4vw,54px);line-height:.95;text-transform:uppercase">' + esc(n.title) + '</span><span class="serif it" style="font-size:22px">' + esc(n.client) + '</span>' + (n.role ? '<span class="role">' + esc(n.role) + '</span>' : '') + '<span class="muted" style="line-height:1.7">' + esc(n.note) + '</span><a class="pill" href="https://vimeo.com/' + n.vimeo + '" target="_blank" rel="noopener">Watch on Vimeo ↗</a></div></div></section>' +
+        '<div style="display:flex;flex-direction:column;gap:14px;padding-bottom:6px"><span style="font-family:var(--serif);font-weight:300;font-size:clamp(44px,4.2vw,68px);line-height:.92;text-transform:uppercase">' + esc(brandOf(n)) + '</span><span class="serif it" style="font-size:22px">' + esc(n.title) + (withOf(n) ? ', ' + esc(withOf(n)) : '') + '</span>' + (n.role ? '<span class="role">' + esc(n.role) + '</span>' : '') + '<span class="muted" style="line-height:1.7">' + esc(n.note) + '</span><a class="pill" href="https://vimeo.com/' + n.vimeo + '" target="_blank" rel="noopener">Watch on Vimeo ↗</a></div></div></section>' +
         '<section class="wrap" style="padding-block:72px 40px"><div style="border-top:1px solid var(--line);padding-top:14px;display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap"><span></span><span>' +
         ['all', 'commission', 'research'].map(function (k) { return '<button type="button" class="tog" data-k="' + k + '" aria-pressed="' + (st.k === k) + '">' + (k === 'all' ? 'All' : k === 'commission' ? 'Commissions' : 'Research') + '</button>'; }).join('') + '</span></div></section>' +
         '<section class="wrap" style="padding-bottom:120px"><div class="films">' + list.map(function (f) {
           var on = f === n;
-          return '<button type="button" class="film" data-id="' + f.vimeo + '"><span class="th" style="outline:' + (on ? '1px solid #E9E8E4' : 'none') + ';outline-offset:4px"><img loading="lazy" src="' + f.thumb + '" alt="">' + (on ? '<span class="badge" style="left:8px">●</span>' : '') + '</span>' +
-            '<span style="display:flex;justify-content:space-between;gap:12px;align-items:baseline"><span style="font-family:var(--serif);font-weight:300;font-size:24px;text-transform:uppercase;line-height:1">' + esc(f.title) + '</span><span class="serif it" style="font-size:15px">' + esc(f.client) + '</span></span></button>';
+          return '<button type="button" class="film" data-id="' + f.vimeo + '" aria-label="' + esc(brandOf(f) + ' — ' + f.title) + '"><span class="th" style="outline:' + (on ? '1px solid #E9E8E4' : 'none') + ';outline-offset:4px"><img loading="lazy" src="' + f.thumb + '" alt="">' + (on ? '<span class="badge" style="left:8px">●</span>' : '') + '</span>' +
+            '<span class="film-cap"><span class="film-brand">' + esc(brandOf(f)) + '</span><span class="film-role">' + esc(f.role || '') + (withOf(f) ? ' · ' + esc(withOf(f)) : '') + '</span></span></button>';
         }).join('') + '</div></section>' + footer(site);
       var pb = document.getElementById('play'); if (pb) pb.onclick = function () { st.playing = true; draw(); };
       $$('.film').forEach(function (b) { b.onclick = function () { st.now = F.filter(function (f) { return f.vimeo === b.dataset.id; })[0]; st.playing = true; draw(); window.scrollTo({ top: 0, behavior: 'smooth' }); }; });
