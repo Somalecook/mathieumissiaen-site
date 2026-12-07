@@ -220,7 +220,7 @@
 
     var lab = site.lab.items.map(function (it) {
       var sq = it.image ? '<img loading="lazy" src="' + it.image + '" alt="">' :
-        '<div style="height:100%;background:#141414;display:flex;flex-direction:column;justify-content:space-between;padding:14px"><span style="display:flex;height:6px"><span style="flex:1;background:#F4F3EF"></span><span style="flex:1;background:#1F4FBF"></span><span style="flex:1;background:#6B2FA3"></span><span style="flex:1;background:#6B4226"></span><span style="flex:.6;background:#C8102E"></span></span><span style="font-family:var(--serif);font-size:34px;line-height:.9;color:#E9E8E4">Rash<br>Lab</span></div>';
+        '<div style="height:100%;background:#141414;display:flex;flex-direction:column;justify-content:space-between;padding:14px"><span style="display:flex;height:6px"><span style="flex:1;background:#F4F3EF"></span><span style="flex:1;background:#1F4FBF"></span><span style="flex:1;background:#6B2FA3"></span><span style="flex:1;background:#6B4226"></span><span style="flex:.6;background:#C8102E"></span></span><span style="font-family:var(--serif);font-size:34px;line-height:.9;color:#E6E8EA">Rash<br>Lab</span></div>';
       return '<a href="' + it.href + '" style="display:flex;flex-direction:column;gap:10px"><div class="sq">' + sq + '</div><span>' + esc(it.title) + '</span><span style="color:#9C9991">' + esc(it.meta) + '</span></a>';
     }).join('');
 
@@ -275,7 +275,7 @@
       '<button type="button" class="tog" data-k="all">All</button><button type="button" class="tog" data-k="research">Research</button><button type="button" class="tog" data-k="commission">Commissions</button>' +
       '<span class="sep" style="align-self:center"></span><button type="button" class="tog" data-v="images">Images</button><button type="button" class="tog" data-v="index">Index</button></span></section>' +
       '<section class="wrap" style="padding-bottom:200px" id="wallBox"></section>' +
-      (site.lab && site.lab.show !== false ? '<section id="lab" style="background:#161513;color:#E9E8E4"><div class="wrap" style="padding-block:96px 112px">' +
+      (site.lab && site.lab.show !== false ? '<section id="lab" style="background:#161513;color:#E6E8EA"><div class="wrap" style="padding-block:96px 112px">' +
       '<div style="display:flex;justify-content:space-between;align-items:flex-end;gap:24px;flex-wrap:wrap;margin-bottom:48px"><h2 style="margin:0;font-family:var(--serif);font-weight:400;font-size:80px;line-height:1">Lab</h2><p style="margin:0;max-width:420px;line-height:1.7;color:#B3B0A9">' + esc(site.lab.intro) + '</p></div>' +
       '<div class="lab">' + lab + '</div></div></section>' : '') +
       '<section class="wrap ig" id="ig" style="padding-top:112px"><div class="ig-head"><span style="display:flex;flex-direction:column;gap:6px"><span class="muted">Live from Instagram</span><a href="' + esc(c.instagram) + '" target="_blank" rel="noopener" class="serif" style="font-size:clamp(32px,3.4vw,52px);line-height:1">' + esc(c.instagramHandle) + '</a></span><a class="pill" href="' + esc(c.instagram) + '" target="_blank" rel="noopener">Follow ↗</a></div><div class="ig-grid" id="igGrid"></div></section>' +
@@ -507,7 +507,7 @@
     var yrs = F.map(function (f) { return parseInt(f.year, 10); }).filter(function (y) { return !isNaN(y); });
     root();
     function root() {
-      document.documentElement.style.setProperty('--bg', '#111110'); document.documentElement.style.setProperty('--fg', '#E9E8E4');
+      document.documentElement.style.setProperty('--bg', '#111110'); document.documentElement.style.setProperty('--fg', '#E6E8EA');
       document.documentElement.style.setProperty('--muted', '#9C9991'); document.documentElement.style.setProperty('--line', '#3A3936');
     }
     function brandOf(f) { return (f.client || f.title || '').split(' — ')[0].replace(/^with /, ''); }
