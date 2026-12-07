@@ -110,7 +110,7 @@
       if (im) { im.onerror = function () { if (im.dataset.fallback && im.src.indexOf(im.dataset.fallback) < 0) im.src = im.dataset.fallback; }; if (im.complete && !im.naturalWidth) im.onerror(); }
       var b = $('.playbtn', pl); if (!b) return;
       b.onclick = function () {
-        pl.innerHTML = '<iframe src="https://player.vimeo.com/video/' + pl.dataset.film + '?autoplay=1&title=0&byline=0&portrait=0&color=E9E8E4&dnt=1" allow="autoplay; fullscreen; picture-in-picture" title="Film"></iframe>';
+        pl.innerHTML = '<iframe src="https://player.vimeo.com/video/' + pl.dataset.film + '?autoplay=1&title=0&byline=0&portrait=0&color=161513&dnt=1" allow="autoplay; fullscreen; picture-in-picture" title="Film"></iframe>';
       };
     });
   }
@@ -275,8 +275,8 @@
       '<button type="button" class="tog" data-k="all">All</button><button type="button" class="tog" data-k="research">Research</button><button type="button" class="tog" data-k="commission">Commissions</button>' +
       '<span class="sep" style="align-self:center"></span><button type="button" class="tog" data-v="images">Images</button><button type="button" class="tog" data-v="index">Index</button></span></section>' +
       '<section class="wrap" style="padding-bottom:200px" id="wallBox"></section>' +
-      (site.lab && site.lab.show !== false ? '<section id="lab" style="background:#161513;color:#E9E8E4"><div class="wrap" style="padding-block:96px 112px">' +
-      '<div style="display:flex;justify-content:space-between;align-items:flex-end;gap:24px;flex-wrap:wrap;margin-bottom:48px"><h2 style="margin:0;font-family:var(--serif);font-weight:400;font-size:80px;line-height:1">Lab</h2><p style="margin:0;max-width:420px;line-height:1.7;color:#B3B0A9">' + esc(site.lab.intro) + '</p></div>' +
+      (site.lab && site.lab.show !== false ? '<section id="lab" style="background:var(--bg);color:var(--fg);border-top:1px solid var(--line)"><div class="wrap" style="padding-block:96px 112px">' +
+      '<div style="display:flex;justify-content:space-between;align-items:flex-end;gap:24px;flex-wrap:wrap;margin-bottom:48px"><h2 style="margin:0;font-family:var(--serif);font-weight:400;font-size:80px;line-height:1">Lab</h2><p style="margin:0;max-width:420px;line-height:1.7;color:var(--muted)">' + esc(site.lab.intro) + '</p></div>' +
       '<div class="lab">' + lab + '</div></div></section>' : '') +
       '<section class="wrap ig" id="ig" style="padding-top:112px"><div class="ig-head"><span style="display:flex;flex-direction:column;gap:6px"><span class="muted">Live from Instagram</span><a href="' + esc(c.instagram) + '" target="_blank" rel="noopener" class="serif" style="font-size:clamp(32px,3.4vw,52px);line-height:1">' + esc(c.instagramHandle) + '</a></span><a class="pill" href="' + esc(c.instagram) + '" target="_blank" rel="noopener">Follow ↗</a></div><div class="ig-grid" id="igGrid"></div></section>' +
       '<section class="wrap" style="padding-block:120px 64px"><div class="split rule" style="padding-top:24px"><span></span><div style="display:flex;flex-direction:column;gap:24px">' +
@@ -363,7 +363,7 @@
       var im = $('img', pl); im.onerror = function () { if (im.dataset.fallback && im.src.indexOf(im.dataset.fallback) < 0) im.src = im.dataset.fallback; };
       if (im.complete && !im.naturalWidth) im.onerror();
       $('.playbtn', pl).onclick = function () {
-        pl.innerHTML = '<iframe src="https://player.vimeo.com/video/' + pl.dataset.film + '?autoplay=1&title=0&byline=0&portrait=0&color=E9E8E4&dnt=1" allow="autoplay; fullscreen; picture-in-picture" title="Film"></iframe>';
+        pl.innerHTML = '<iframe src="https://player.vimeo.com/video/' + pl.dataset.film + '?autoplay=1&title=0&byline=0&portrait=0&color=161513&dnt=1" allow="autoplay; fullscreen; picture-in-picture" title="Film"></iframe>';
       };
     });
   }
@@ -376,8 +376,9 @@
     if (!p) { document.getElementById('app').innerHTML = header('work', site) + '<section class="wrap" style="padding-block:120px"><p class="serif" style="font-size:40px">This project does not exist (anymore).</p><a class="pill" href="index.html">← All work</a></section>' + footer(site); return; }
     var t = p.theme, root = document.documentElement;
     loadFont(t.font);
-    root.style.setProperty('--bg', t.bg); root.style.setProperty('--fg', t.fg); root.style.setProperty('--muted', t.muted); root.style.setProperty('--line', t.line);
-    root.style.setProperty('--panel', t.line);
+    // Whole site on white: project colour themes are kept in the content but not applied (fonts still are).
+    root.style.setProperty('--bg', '#FFFFFF'); root.style.setProperty('--fg', '#161513'); root.style.setProperty('--muted', '#5E5B55'); root.style.setProperty('--line', '#DCDAD5');
+    root.style.setProperty('--panel', '#F2F1EE');
     root.style.setProperty('--title-font', t.fontCss); root.style.setProperty('--title-weight', t.titleWeight || 400);
     root.style.setProperty('--title-style', t.titleItalic ? 'italic' : 'normal'); root.style.setProperty('--title-tracking', t.titleTracking || '-.02em');
     if (!document.body.getAttribute('data-slug')) document.title = plain(p.title) + ' — ' + site.name;
@@ -507,8 +508,7 @@
     var yrs = F.map(function (f) { return parseInt(f.year, 10); }).filter(function (y) { return !isNaN(y); });
     root();
     function root() {
-      document.documentElement.style.setProperty('--bg', '#111110'); document.documentElement.style.setProperty('--fg', '#E9E8E4');
-      document.documentElement.style.setProperty('--muted', '#9C9991'); document.documentElement.style.setProperty('--line', '#3A3936');
+      /* film page now uses the site's white palette */
     }
     function brandOf(f) { return (f.client || f.title || '').split(' — ')[0].replace(/^with /, ''); }
     function withOf(f) { var p = (f.client || '').split(' — '); return p.length > 1 ? p.slice(1).join(' — ') : ''; }
@@ -516,7 +516,7 @@
       var n = st.now, vertical = n.format === '4:5';
       var list = F.filter(function (f) { return st.k === 'all' || f.kind === st.k; });
       var player = st.playing
-        ? '<iframe src="https://player.vimeo.com/video/' + n.vimeo + '?autoplay=1&title=0&byline=0&portrait=0&color=E9E8E4&dnt=1" allow="autoplay; fullscreen; picture-in-picture" title="' + esc(n.title) + '"></iframe>'
+        ? '<iframe src="https://player.vimeo.com/video/' + n.vimeo + '?autoplay=1&title=0&byline=0&portrait=0&color=161513&dnt=1" allow="autoplay; fullscreen; picture-in-picture" title="' + esc(n.title) + '"></iframe>'
         : '<img src="' + n.thumb + '" alt=""><button type="button" class="playbtn" id="play" aria-label="Play ' + esc(n.title) + '"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#111110" stroke-width="2" stroke-linejoin="round"><path d="M7 4l13 8-13 8z"></path></svg></button>';
       document.getElementById('app').innerHTML = header('film', site) +
         '<section class="wrap" style="padding-block:72px 48px;display:flex;justify-content:space-between;align-items:flex-end;gap:32px;flex-wrap:wrap"><h1 style="margin:0;font-family:var(--serif);font-weight:800;font-size:clamp(72px,12vw,200px);line-height:.82;text-transform:uppercase">Moving<br>image</h1></section>' +
