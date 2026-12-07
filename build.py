@@ -117,7 +117,7 @@ def page(path, title, desc, body_attrs, content, image, jsonld, og_type='website
 <meta name="twitter:title" content="{e(title)}">
 <meta name="twitter:description" content="{e(desc)}">
 <meta name="twitter:image" content="{e(og_image(image))}">
-<meta name="theme-color" content="#FFFFFF">
+<meta name="theme-color" content="#E9E8E4">
 <link rel="icon" type="image/png" href="/images/sticker.png">
 <link rel="apple-touch-icon" href="/images/sticker.png">
 <link rel="sitemap" type="application/xml" href="/sitemap.xml">

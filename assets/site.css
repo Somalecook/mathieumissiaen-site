@@ -1,6 +1,6 @@
 /* mathieumissiaen.fr — gallery-wall grey, tiny mono type, one display face per title */
 :root{
-  --bg:#FFFFFF; --fg:#161513; --muted:#5E5B55; --line:#DCDAD5; --panel:#F2F1EE; --accent:#C8102E;
+  --bg:#E9E8E4; --fg:#161513; --muted:#5E5B55; --line:#C9C7C1; --panel:#DDDBD6; --accent:#C8102E;
   --mono:'IBM Plex Mono',ui-monospace,Menlo,monospace; --serif:'Familjen Grotesk',Helvetica,Arial,sans-serif;
   --title-font:var(--serif);
   --max:1440px; --gut:32px;
@@ -387,6 +387,6 @@ img,video,iframe{max-width:100%}
 .navdrop summary::-webkit-details-marker{display:none}
 .navdrop summary::after{content:"+";margin-left:5px}
 .navdrop[open] summary::after{content:"−"}
-.navdrop-menu{position:absolute;right:0;top:calc(100% + 8px);display:flex;flex-direction:column;gap:6px;padding:10px 12px;background:var(--bg,#FFFFFF);border:1px solid var(--line,#DCDAD5);white-space:nowrap;z-index:60}
+.navdrop-menu{position:absolute;right:0;top:calc(100% + 8px);display:flex;flex-direction:column;gap:6px;padding:10px 12px;background:var(--bg,#E9E8E4);border:1px solid var(--line,#D5D3CC);white-space:nowrap;z-index:60}
 .navdrop-menu a{text-decoration:none}
 .navdrop-menu a:hover{text-decoration:underline}
