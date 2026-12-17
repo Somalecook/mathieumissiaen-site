@@ -65,3 +65,13 @@
   from = "/portfolio2026"
   to = "/portfolio2026/"
   status = 301
+
+[[headers]]
+  for = "/presentation2026/*"
+  [headers.values]
+    X-Robots-Tag = "noindex, nofollow"
+
+[[redirects]]
+  from = "/presentation2026"
+  to = "/presentation2026/"
+  status = 301

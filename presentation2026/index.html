@@ -1,0 +1,839 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="utf-8">
+<meta name="robots" content="noindex, nofollow">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Mathieu Missiaen — Portfolio 2026</title>
+<style>
+
+@font-face{font-family:'Billa Mount';src:url(fonts/d1da6abbb1b5ef656509d567dd6eae0b.ttf) format('truetype');font-display:block}
+@font-face{font-family:'IBM Plex Mono';font-weight:300;src:url(fonts/ibm-plex-mono-latin-300-normal.woff2) format('woff2')}
+@font-face{font-family:'IBM Plex Mono';font-weight:400;src:url(fonts/ibm-plex-mono-latin-400-normal.woff2) format('woff2')}
+
+html,body{margin:0;height:100%;background:#EDE7DC;overflow:hidden}
+#viewport{position:fixed;inset:0;display:flex;align-items:center;justify-content:center}
+#deck{position:relative;width:1920px;height:1080px;flex:none;transform-origin:center center}
+#deck>section{position:absolute;left:0;top:0;width:1920px;height:1080px;overflow:hidden;display:none !important}
+#deck>section.on{display:flex !important;animation:slidein .5s ease both}
+@keyframes slidein{from{opacity:0}to{opacity:1}}
+#deck p{margin:0}
+#deck img,#deck video{display:block}
+#deck video.mos,#deck .cropbox{position:absolute}
+.spread video{height:1060px;width:auto}
+#hud{position:fixed;right:18px;bottom:14px;font:300 13px 'IBM Plex Mono',monospace;color:#6E6A63;letter-spacing:.1em;opacity:0;transition:opacity .4s}
+body.hud #hud{opacity:1}
+#help{position:fixed;left:50%;bottom:22px;transform:translateX(-50%);font:300 14px 'IBM Plex Mono',monospace;color:#6E6A63;background:rgba(237,231,220,.92);padding:10px 18px;border-radius:4px;transition:opacity 1s}
+:root{--noir:#0F0E0D;--ivory:#EFEAE0;--ivmute:#9A958C}
+section{background:var(--noir);color:var(--ivory);font-family:'IBM Plex Mono',monospace;padding:0;display:flex;box-sizing:border-box}
+.side{width:1110px;box-sizing:border-box;padding:128px;display:flex;flex-direction:column;justify-content:flex-end}
+.sub{font-size:24px;font-weight:300;letter-spacing:.06em;line-height:1.6;color:var(--ivmute);margin:0}
+.count{font-size:24px;letter-spacing:.2em;color:var(--ivory);margin:24px 0 0}
+.stage{position:relative;overflow:hidden;width:810px;height:1080px}
+.stage img{position:absolute;left:0;top:0;width:810px;height:1080px;object-fit:cover}
+.stage img.in{animation:slowzoom 1.8s cubic-bezier(.16,.8,.2,1) both}
+.stage img.fragment{opacity:0;transform:scale(1.16);transition:opacity 1.2s ease, transform 2.2s cubic-bezier(.16,.8,.2,1)}
+.stage img.fragment.visible{opacity:1;transform:scale(1)}
+.stack{position:relative;height:40px;width:600px;margin-top:24px}
+.stack p{position:absolute;left:0;top:0;margin:0;width:600px;background:var(--noir);font-size:24px;letter-spacing:.2em}
+.stack p.fragment{opacity:0;transition:opacity .4s ease}
+.stack p.fragment.visible{opacity:1}
+.script{position:absolute;margin:0;color:var(--ivory);line-height:1;white-space:nowrap}
+@keyframes slowzoom{from{opacity:0;transform:scale(1.16)}to{opacity:1;transform:scale(1)}}
+/* T1 — Pinyon Script, copperplate, -12° */
+.t1 .script{font-family:'Pinyon Script',cursive;font-size:330px;left:110px;top:250px;width:1300px;transform:rotate(-12deg);animation:in1 2s cubic-bezier(.22,.8,.25,1) .35s both, float1 4.5s ease-in-out 2.35s infinite alternate}
+@keyframes in1{from{opacity:0;transform:translate(-40px,24px) rotate(-12deg)}to{opacity:1;transform:translate(0,0) rotate(-12deg)}}
+@keyframes float1{from{transform:translate(0,0) rotate(-12deg)}to{transform:translate(6px,-16px) rotate(-11.2deg)}}
+/* T2 — Monsieur La Doulaise, flamboyant, -18°, crosses the image */
+.t2 .script{font-family:'Monsieur La Doulaise',cursive;font-size:440px;left:60px;top:220px;width:1600px;transform:rotate(-18deg);animation:in2 1.6s cubic-bezier(.2,.7,.2,1) both;animation-delay:.3s}
+@keyframes in2{from{opacity:0;transform:translate(-80px,40px) rotate(-18deg)}to{opacity:1;transform:translate(0,0) rotate(-18deg)}}
+/* (old T3 test, face removed) Corinthia, fine, -8°, two lines */
+.t3 .script{font-family:'Corinthia',cursive;font-weight:400;font-size:380px;left:120px;top:180px;width:1200px;transform:rotate(-8deg);animation:in3 1.4s cubic-bezier(.2,.7,.2,1) both;animation-delay:.3s}
+.t3 .script2{font-family:'Corinthia',cursive;font-size:150px;left:300px;top:520px;width:1000px;transform:rotate(-8deg);color:var(--ivmute);animation:in3 1.4s cubic-bezier(.2,.7,.2,1) both;animation-delay:.55s}
+@keyframes in3{from{opacity:0;transform:translate(0,50px) rotate(-8deg)}to{opacity:1;transform:translate(0,0) rotate(-8deg)}}
+
+/* full-bleed film at the end of the carousel */
+.film{position:absolute;left:0;top:0;width:1920px;height:1080px;object-fit:cover}
+.film.fragment{opacity:0;transition:opacity 1s ease}
+.film.fragment.visible{opacity:1}
+
+/* double-page spreads over the whole slide */
+.spread{position:absolute;left:0;top:0;width:1920px;height:1080px;box-sizing:border-box;background:var(--noir);display:flex;justify-content:center;align-items:center;gap:0}
+.spread img{width:810px;height:1080px;object-fit:cover}
+.spread.solo img{width:810px;height:1080px}
+.spread.fragment{opacity:0;transform:scale(1.03);transition:opacity .9s ease, transform 1.4s cubic-bezier(.16,.8,.2,1)}
+.spread.fragment.visible{opacity:1;transform:scale(1)}
+
+/* Acne Paper: longer word, 4:5 pages */
+.acne .script{font-size:250px;top:300px}
+.spread.w45 img{width:864px;height:1080px}
+
+/* process double page */
+.proc{padding:96px;display:grid;grid-template-columns:560px 1fr;gap:64px}
+.ptext{position:relative;display:flex;flex-direction:column;justify-content:flex-end}
+.pscript{font-family:'Pinyon Script',cursive;font-size:200px;left:-10px;top:40px;width:700px;transform:rotate(-12deg);animation:in1 2s cubic-bezier(.22,.8,.25,1) .25s both, float1 4.5s ease-in-out 2.25s infinite alternate}
+.pcopy{display:flex;flex-direction:column;gap:20px}
+.plead{color:var(--ivory)}
+.pgrid{display:grid;grid-template-columns:repeat(4,1fr);grid-template-rows:repeat(3,1fr);gap:16px;height:888px}
+.tile{overflow:hidden;background:#1C1B19}
+.tile img{width:100%;height:100%;object-fit:cover}
+.g-window{grid-column:1 / 3;grid-row:1}
+.g-sheet{grid-column:3;grid-row:1}
+.g-paper{grid-column:4;grid-row:1 / 3}
+.g-nodes{grid-column:1 / 3;grid-row:2}
+.g-stack{grid-column:3;grid-row:2}
+.g-material{grid-column:1 / 3;grid-row:3}
+.g-diagram{grid-column:3 / 5;grid-row:3;background:#F4F2EE}
+.g-diagram img{object-fit:contain}
+@keyframes tilein{from{opacity:0;transform:translateY(30px)}to{opacity:1;transform:translateY(0)}}
+
+/* process board as the last step of the Acne slide */
+.pboard{position:absolute;left:0;top:0;width:1920px;height:1080px;box-sizing:border-box;padding:64px;background:var(--noir)}
+.pboard .pgrid{height:952px}
+.pboard.fragment{opacity:0;transform:scale(1.03);transition:opacity .9s ease, transform 1.4s cubic-bezier(.16,.8,.2,1)}
+.pboard.fragment.visible{opacity:1;transform:scale(1)}
+/* process board v2: tight, network large */
+.pboard{padding:10px}
+.pboard .pgrid{height:1060px;grid-template-columns:repeat(5,1fr);grid-template-rows:repeat(3,1fr);gap:6px}
+.pboard .g-nodes{grid-column:1 / 3;grid-row:1 / 3}
+.pboard .g-window{grid-column:3 / 5;grid-row:1}
+.pboard .g-paper{grid-column:5;grid-row:1 / 3}
+.pboard .g-sheet{grid-column:3;grid-row:2}
+.pboard .g-stack{grid-column:4;grid-row:2}
+.pboard .g-material{grid-column:1 / 4;grid-row:3}
+.pboard .g-diagram{grid-column:4 / 6;grid-row:3}
+
+/* video double page */
+.vd{padding:10px;display:block}
+.vgrid{display:grid;grid-template-columns:633px 634px 621px;grid-template-rows:716px 338px;gap:6px;width:1900px;height:1060px}
+.vmain{grid-column:1 / 3;grid-row:1;width:1273px;height:716px;object-fit:cover;animation:tilein 1s cubic-bezier(.2,.7,.2,1) both}
+.vcap{width:100%;height:338px;object-fit:cover;grid-row:2;animation:tilein 1s cubic-bezier(.2,.7,.2,1) .25s both}
+.vcol{grid-column:3;grid-row:1 / 3;display:flex;flex-direction:column;gap:6px;animation:tilein 1s cubic-bezier(.2,.7,.2,1) .4s both}
+.vcol img{width:621px;height:349px;object-fit:cover}
+
+/* Object & Matter */
+.om .script{font-size:230px;top:300px}
+.mos{position:absolute;object-fit:cover}
+
+/* Y/Project */
+.yp .script{font-size:280px}
+/* theme: cream background, black type (overrides the earlier noir palette) */
+:root{--noir:#EDE7DC;--ivory:#161513;--ivmute:#6E6A63}
+.tile{background:#E2DBCF}
+/* title drop shadow — tweak these four values to control it */
+:root{--title-shadow-x:4px;--title-shadow-y:6px;--title-shadow-blur:10px;--title-shadow-color:rgba(22,21,19,.22)}
+.script{text-shadow:var(--title-shadow-x) var(--title-shadow-y) var(--title-shadow-blur) var(--title-shadow-color)}
+
+/* Anti / Amazon / Loewe openings */
+.amz .script{font-size:220px;top:320px}
+.anti .script{font-size:300px}
+
+/* homogeneous spacing everywhere: 10px outer frame, 6px between images */
+.spread{padding:10px;gap:6px}
+.spread img,.spread.w45 img,.spread.solo img{width:auto;height:1060px;max-width:947px;object-fit:contain}
+.film{left:10px;top:10px;width:1900px;height:1060px}
+.stage img{top:10px;width:800px;height:1060px}
+
+.lp .script{font-size:250px;top:300px}
+
+.mr .script{font-size:190px;top:320px}
+
+
+/* Titles — Billa Mount, sized per title to stay inside the cream panel.
+   Fixed widths and the default (centre) rotation point, so the editor, the arrival animation and the presentation all place the title at the same spot */
+.t1 .script{font-family:'Billa Mount',cursive;line-height:1.2;white-space:nowrap}
+.eg{position:relative;display:inline-block}
+.eg::after{content:'';position:absolute;left:.13em;top:.68em;width:.2em;height:.035em;background:currentColor;border-radius:1em;transform:rotate(40deg)}
+#acne .script{font-size:150px;width:946px;left:65px;top:489px}
+#hermes .script{font-size:210px;width:860px;left:106px;top:445px}
+#yp .script{font-size:146px;width:948px;left:50px;top:454px}
+#t1 .script{font-size:210px;width:845px;left:116px;top:465px}
+#anti .script{font-size:210px;width:637px;left:212px;top:485px}
+#amz .script{font-size:127px;width:954px;left:67px;top:498px}
+#loewe .script{font-size:210px;width:638px;left:236px;top:448px}
+#lp .script{font-size:181px;width:942px;left:84px;top:464px}
+#mr .script{font-size:131px;width:892px;left:100px;top:298px;line-height:1.15}
+#sd .script{font-size:157px;width:946px;left:69px;top:306px}
+#ca .script{font-size:133px;width:955px;left:76px;top:478px}
+/* Written-on titles: a cream veil, tilted with the title, shrinks toward the right and uncovers the title from left to right; then the title floats gently */
+.wbox{position:absolute;left:0;top:0;width:1110px;height:1080px;overflow:hidden}
+.wcover{position:absolute;left:28px;top:160px;width:1066px;height:480px;background:linear-gradient(90deg,rgba(237,231,220,0) 0%,#EDE7DC 12%);transform:translate(1300px,0) rotate(-12deg);animation:wipe1 2.4s cubic-bezier(.45,.1,.35,1) .3s both}
+@keyframes wipe1{from{transform:translate(0,0) rotate(-12deg)}to{transform:translate(1300px,0) rotate(-12deg)}}
+/* the veil does the arrival, so the title only floats */
+.t1 .script{animation:float1 4.5s ease-in-out 2.8s infinite alternate}
+#acne .wcover{left:25px;top:339px;width:1066px;height:480px}
+#hermes .wcover{left:66px;top:235px;width:980px;height:672px}
+#yp .wcover{left:10px;top:308px;width:1068px;height:467px}
+#t1 .wcover{left:76px;top:255px;width:965px;height:672px}
+#anti .wcover{left:172px;top:275px;width:757px;height:672px}
+#amz .wcover{left:27px;top:371px;width:1074px;height:406px}
+#loewe .wcover{left:196px;top:238px;width:758px;height:672px}
+#lp .wcover{left:44px;top:283px;width:1062px;height:579px}
+#mr .wcover{left:60px;top:167px;width:1012px;height:714px}
+#sd .wcover{left:29px;top:149px;width:1066px;height:502px}
+#ca .wcover{left:36px;top:345px;width:1075px;height:426px}
+
+#fp .script{font-size:161px;width:892px;left:87px;top:328px}
+#fp .wcover{left:47px;top:167px;width:1012px;height:708px}
+
+/* Intro */
+#intro .script{font-size:170px;width:1623px;left:136px;top:383px}
+#intro .wbox{width:1920px}
+#intro .wcover{left:96px;top:213px;width:1743px;height:544px;transform:translate(2100px,0) rotate(-12deg);animation:wipe0 2.8s cubic-bezier(.45,.1,.35,1) .3s both}
+@keyframes wipe0{from{transform:translate(0,0) rotate(-12deg)}to{transform:translate(2100px,0) rotate(-12deg)}}
+#intro .isub{position:absolute;left:0;top:900px;width:1920px;text-align:center;letter-spacing:.3em;text-transform:uppercase}
+
+/* Stickoo: app screens band, slow left-right pan */
+.strip{position:absolute;left:10px;top:140px;width:1900px;height:800px;overflow:hidden}
+.strip .pan{position:absolute;left:0;top:0;width:2710px;height:800px;transform:translate(0,0);animation:pan1 36s ease-in-out infinite alternate}
+@keyframes pan1{from{transform:translate(0,0)}to{transform:translate(-810px,0)}}
+#ai .script{font-size:147px;width:925px;left:80px;top:452px}
+#ai .wcover{left:40px;top:305px;width:1045px;height:471px}
+.refnote{position:absolute;left:42px;top:438px;width:489px;margin:0;font-family:'Billa Mount',cursive;font-size:56px;line-height:1.6;white-space:nowrap;color:var(--ivory);transform:rotate(-12deg)}
+#fl .script{font-size:165px;width:863px;left:96px;top:388px}
+#fl .wcover{left:56px;top:223px;width:983px;height:725px}
+#masks-cover .script{font-size:210px;width:844px;left:115px;top:367px}
+#masks-cover .wcover{left:75px;top:157px;width:964px;height:672px}
+#sun .script{font-size:208px;width:659px;left:124px;top:460px}
+#sun .wcover{left:76px;top:255px;width:965px;height:672px}
+#rr .script{font-size:140px;width:700px;left:114px;top:483px}
+#rr .wcover{left:76px;top:255px;width:965px;height:672px}
+#merci .script{font-size:340px;width:1260px;left:292px;top:406px}
+#merci .wbox{width:1920px}
+#merci .wcover{left:150px;top:60px;width:1700px;height:960px;transform:translate(2100px,0) rotate(-12deg);animation:wipe0 2.8s cubic-bezier(.45,.1,.35,1) .3s both}
+
+</style></head>
+<body>
+<div id="viewport"><div id="deck">
+<section data-i="0" id="intro" class="t1 intro" data-transition="fade">
+<p class="script">Mathieu Missiaen</p>
+<div class="wbox"><div class="wcover"></div></div>
+<p class="sub isub">Portfolio 2026</p>
+
+</section>
+<section data-i="1" id="ca" class="t1 ca" data-transition="fade">
+<div class="side"></div>
+<div class="stage"><video src="media/b22e455205b898a828260930d6ab73af.mp4" poster="media/6e5e0db4efb9ed2735a75209ffa27969.jpg" playsinline preload="auto" muted loop class="in"></video></div>
+<p class="script">Creative App</p>
+<div class="wbox"><div class="wcover"></div></div>
+
+</section>
+<section data-i="2" id="8693c9f7" data-flat style="background:#ede7dc">
+  <video src="media/bc397cb327f33cd112d93cf1c4c74e66.mp4" poster="media/816802412419026d34ed7d187cb8649a.jpg" playsinline preload="auto" muted loop id="a71106e5" style="object-fit:cover;position:absolute; top:calc(50% + 0.01px); left:171.98px; width:766.58px; height:974px; transform:translateY(-50%)"></video>
+  <video src="media/6e8908c6832370e4cfddfb4e7ffadb7c.mp4" poster="media/96cf1b88dacd6bfb770f600492c384f2.jpg" playsinline preload="auto" muted loop id="ed72e9d9" style="object-fit:cover;position:absolute; top:53px; left:968.83px; width:779.21px; height:974.01px"></video>
+</section>
+<section data-i="3" id="3c02dcc0" data-flat style="background:#ede7dc">
+  <video src="media/178d33cd13013b79ceb1aaeac9f0c35e.mp4" poster="media/d529db8a9f762baef65b45a756e37243.jpg" playsinline preload="auto" loop id="8794328e" style="object-fit:cover;position:absolute; top:calc(50% + 8.09px); right:93.79px; width:780px; height:540px; transform:translateY(-50%)"></video>
+  <video src="media/1efd771f86236c78e1973d198aa96af1.mp4" poster="media/f1e4046c9d0bd96e6df49a825981e1b6.jpg" playsinline preload="auto" loop id="219fb9cd" style="object-fit:cover;position:absolute; top:81.09px; left:93.81px; width:815px; height:442.31px"></video>
+  <video src="media/8c043bec2e09b1dc9f48d50ecfb16ce8.mp4" poster="media/d3a5c9d4cdac0f65ae7a582e1627c9cc.jpg" playsinline preload="auto" loop id="8c30132e" style="object-fit:cover;position:absolute; top:554.25px; left:93.81px; width:819.39px; height:444.69px"></video>
+</section>
+<section data-i="4" id="ca-p6" class="t1 page" data-transition="fade">
+<video src="media/d5e077e5a98ea8154baa8eb8283c5cf5.mp4" poster="media/1c88d69dfb09fc89a02798bf2b281bf9.jpg" playsinline preload="auto" muted loop id="2f427e9a" style="object-fit:cover;position:absolute; top:200.60px; left:10.00px; width:380.33px; height:678.80px"></video>
+<video src="media/f4490cc71fefd3265c8bd3647914d9a8.mp4" poster="media/cb85adef2587812137b9972170d98689.jpg" playsinline preload="auto" muted loop id="6eed08fc" style="object-fit:cover;position:absolute; top:200.60px; left:396.33px; width:387.89px; height:678.80px"></video>
+<video src="media/300037d4ae063025119cb8061714cb9e.mp4" poster="media/2c19b976cef3376b29d2f405514256d3.jpg" playsinline preload="auto" muted loop id="0b90e3ab" style="object-fit:cover;position:absolute; top:200.60px; left:790.21px; width:542.79px; height:678.80px"></video>
+<video src="media/1c8e06a7a7cda475e705565c8324a40f.mp4" poster="media/1138253d462c1c772f6f9fd555d6488e.jpg" playsinline preload="auto" muted loop class="mos" style="object-fit:cover;width:571.00px;height:678.80px;top:200.60px;left:1339.00px" id="e1-17uaz5y"></video>
+
+</section>
+<section data-i="5" id="0ac986fe" data-flat style="background:#ede7dc">
+  <video src="media/aba2b4294ad83cb95a75d5061a50cf92.mp4" poster="media/a3a3d4f4f6f21624695d602a6fa979e6.jpg" playsinline preload="auto" muted loop id="5b08df2c" style="object-fit:cover;position:absolute; top:241.87px; left:10px; width:622.76px; height:596.26px"></video>
+  <video src="media/55f3bd6be5677acbfc351cf11f9b778c.mp4" poster="media/6b8c201080bee01b88c3f36eecff8e4c.jpg" playsinline preload="auto" muted loop id="e77dec35" style="object-fit:cover;position:absolute; top:241.87px; left:638.76px; width:335.05px; height:596.26px"></video>
+  <video src="media/16a0ee562165e7dcd2b8be3a4d63fe29.mp4" poster="media/9f87a782d159879541c48fcd2170d795.jpg" playsinline preload="auto" muted loop id="6ac1a9f4" style="object-fit:cover;position:absolute; top:241.87px; left:979.8px; width:327.94px; height:596.26px"></video>
+  <video src="media/8c06e3846ac170b71572bc8b352c7590.mp4" poster="media/19ea090958c1a241d0bd476bfea22e9d.jpg" playsinline preload="auto" muted loop id="359013d0" style="object-fit:cover;position:absolute; top:241.87px; left:1313.74px; width:596.26px; height:596.26px"></video>
+</section>
+<section data-i="6" id="t1" class="t1" data-transition="fade">
+<div class="side"></div>
+<div class="stage">
+<img class="in" src="media/dc04f0e87b2a738dd989da29635845ae.jpg" alt="Kenzo Move Revolution">
+</div>
+<p class="script">Kenzo</p>
+<div class="wbox"><div class="wcover"></div></div>
+
+</section>
+<section data-i="7" id="kmr-p1" class="t1 page" data-transition="fade">
+<img class="mos" src="media/5a0955bf53a17acbf6e992cb392fc607.jpg" alt="Kenzo Move Revolution — full look" style="left:10.0px;top:214.7px;width:241.8px;height:322.3px;object-fit:contain">
+<img class="mos" src="media/c9343ed41c98b182f0528bc50bd69477.jpg" alt="Kenzo Move Revolution — shoe detail" style="left:10.0px;top:543.0px;width:241.8px;height:322.3px;object-fit:contain">
+<img class="mos" src="media/a34bffdc614064e9ce763e8e5f42ae7d.jpg" alt="Kenzo Move Revolution — full look" style="left:257.8px;top:214.7px;width:241.8px;height:322.3px;object-fit:contain">
+<img class="mos" src="media/b1efe7bf57a3854eab11c7607173a0c0.jpg" alt="Kenzo Move Revolution — shoe detail" style="left:257.8px;top:543.0px;width:241.8px;height:322.3px;object-fit:contain">
+<img class="mos" src="media/7891fc9b769418ace7bb9e9d37c60423.jpg" alt="Kenzo Move Revolution — full look" style="left:505.5px;top:214.7px;width:241.8px;height:322.3px;object-fit:contain">
+<img class="mos" src="media/16f38e2ce7bbba881563ccd3f9ee96a9.jpg" alt="Kenzo Move Revolution — shoe detail" style="left:505.5px;top:543.0px;width:241.8px;height:322.3px;object-fit:contain">
+<video src="media/3e912111c5a5efd54d25ac581aa52c79.mp4" poster="media/f78c1cc90247b8a5c48c41a1d6c7581d.jpg" playsinline preload="auto" muted loop class="mos" style="left:753.3px;top:214.7px;width:1156.7px;height:650.7px;object-fit:contain"></video>
+
+</section>
+<section data-i="8" id="kenzo-g1" data-flat style="background:#ede7dc">
+  <img src="media/97930b98958c1ed5154c853069fd3734.jpg" id="kenzo-g1-0" style="position:absolute; top:226.33px; left:10.00px; width:470.50px; height:627.33px">
+  <img src="media/025bfe83ab0b09e1e23a4030301ba16f.jpg" id="kenzo-g1-1" style="position:absolute; top:226.33px; left:486.50px; width:470.50px; height:627.33px">
+  <img src="media/9f07ddcdd36ef36f912aa926db87b632.jpg" id="kenzo-g1-2" style="position:absolute; top:226.33px; left:963.00px; width:470.50px; height:627.33px">
+  <img src="media/247a31adc77d97fb8db3b4c8347002e8.jpg" id="kenzo-g1-3" style="position:absolute; top:226.33px; left:1439.50px; width:470.50px; height:627.33px">
+</section>
+<section data-i="9" id="kenzo-g2" data-flat style="background:#ede7dc">
+  <img src="media/c18d4478e5a4f5be1100739a5606ff15.jpg" id="kenzo-g2-0" style="position:absolute; top:226.33px; left:10.00px; width:470.50px; height:627.33px">
+  <img src="media/058ab1db93d37f853051d737092cab56.jpg" id="kenzo-g2-1" style="position:absolute; top:226.33px; left:486.50px; width:470.50px; height:627.33px">
+  <img src="media/0fd3ae2aadef65f29cc6d25c751ea429.jpg" id="kenzo-g2-2" style="position:absolute; top:226.33px; left:963.00px; width:470.50px; height:627.33px">
+  <img src="media/003868e8b7cace1ae55238f37503b10a.jpg" id="kenzo-g2-3" style="position:absolute; top:226.33px; left:1439.50px; width:470.50px; height:627.33px">
+</section>
+<section data-i="10" id="kenzo-g3" data-flat style="background:#ede7dc">
+  <img src="media/a3caee015d56dbb49286b52b8f4fc6a8.jpg" id="kenzo-g3-0" style="position:absolute; top:234.66px; left:10.00px; width:507.97px; height:610.68px">
+  <img src="media/c1afdbfe75d30fb3fd86b10d7f689018.jpg" id="kenzo-g3-1" style="position:absolute; top:234.66px; left:523.97px; width:458.01px; height:610.68px">
+  <img src="media/ee002cd6c916d329b1bd99d2308d8836.jpg" id="kenzo-g3-2" style="position:absolute; top:234.66px; left:987.98px; width:458.01px; height:610.68px">
+  <img src="media/4d50e1515251b66411881505978fe8dd.jpg" id="kenzo-g3-3" style="position:absolute; top:234.66px; left:1451.99px; width:458.01px; height:610.68px">
+</section>
+<section data-i="11" id="sun" class="t1" data-transition="fade">
+<div class="side"></div>
+<div class="stage"><img class="in" src="media/5f98bf8333d73fa80847d8de174db36f.jpg" alt="Suntory -196"></div>
+<p class="script">Suntory</p>
+<div class="wbox"><div class="wcover"></div></div>
+</section>
+<section data-i="12" id="sun-g1" data-flat style="background:#ede7dc">
+  <img src="media/5f98bf8333d73fa80847d8de174db36f.jpg" id="sun-g1-0" style="position:absolute; top:10.00px; left:361.55px; width:560.35px; height:560.35px">
+  <img src="media/1fb270499faa63d5029cd68e162cb4e4.jpg" id="sun-g1-1" style="position:absolute; top:10.00px; left:927.91px; width:630.54px; height:560.35px">
+  <img src="media/27c51501483ad74f9ecf3b8d555f0046.jpg" id="sun-g1-2" style="position:absolute; top:576.35px; left:361.55px; width:630.86px; height:493.65px">
+  <img src="media/5fc4d9255c243292884d717f3cfa6b7a.jpg" id="sun-g1-3" style="position:absolute; top:576.35px; left:998.41px; width:560.03px; height:493.65px">
+</section>
+<section data-i="13" id="sun-g2" data-flat style="background:#ede7dc">
+  <img src="media/bc913843b5d39a3f9938b87b0605080a.webp" id="sun-g2-0" style="position:absolute; top:10.00px; left:335.08px; width:353.67px; height:442.09px">
+  <img src="media/ad2841cfd613c8e8dc6d52fae3d81bf5.jpg" id="sun-g2-1" style="position:absolute; top:10.00px; left:694.75px; width:442.09px; height:442.09px">
+  <img src="media/82b59ec90a31a7fb67117240a4cacbc5.jpg" id="sun-g2-2" style="position:absolute; top:10.00px; left:1142.83px; width:442.09px; height:442.09px">
+  <img src="media/82d507c4927f347748e15be6b6022afa.jpg" id="sun-g2-3" style="position:absolute; top:458.09px; left:335.08px; width:611.91px; height:611.91px">
+  <img src="media/69faab60b45c31f193582e7d91415a98.jpg" id="sun-g2-4" style="position:absolute; top:458.09px; left:952.99px; width:631.93px; height:611.91px">
+</section>
+<section data-i="14" id="sun-g3" data-flat style="background:#ede7dc">
+  <img src="media/98a61e57d846bc0ecf6ef5c45b76eba0.jpg" id="sun-g3-0" style="position:absolute; top:263.72px; left:10.00px; width:388.44px; height:552.56px">
+  <img src="media/bf3e107604de60015ec8612212c93abd.jpg" id="sun-g3-1" style="position:absolute; top:263.72px; left:404.44px; width:388.44px; height:552.56px">
+  <img src="media/8201068f9eced2909ca69a93114b4f1a.jpg" id="sun-g3-2" style="position:absolute; top:263.72px; left:798.88px; width:552.56px; height:552.56px">
+  <img src="media/6ff2095a8843c44897e2994a0bd3d52d.jpg" id="sun-g3-3" style="position:absolute; top:263.72px; left:1357.44px; width:552.56px; height:552.56px">
+</section>
+<section data-i="15" id="rr" class="t1" data-transition="fade">
+<div class="side"></div>
+<div class="stage"><img class="in" src="media/fc8ee9e556bf5a1251ccfc0c27716c0b.jpg" alt="Rolls-Royce Dawn"></div>
+<p class="script">Rolls-Royce</p>
+<div class="wbox"><div class="wcover"></div></div>
+</section>
+<section data-i="16" id="rr-g1" data-flat style="background:#ede7dc">
+  <img src="media/145580b7d12e0b6658d1129080e63975.jpg" id="rr-g1-0" style="position:absolute; top:229.79px; left:10.00px; width:464.99px; height:620.42px">
+  <img src="media/90e63cdae00e5e88e3a9c79a1a63227d.jpg" id="rr-g1-1" style="position:absolute; top:229.79px; left:480.99px; width:465.43px; height:620.42px">
+  <img src="media/e7126e9c12fefae81441c5cac842484c.jpg" id="rr-g1-2" style="position:absolute; top:229.79px; left:952.42px; width:486.27px; height:620.42px">
+  <img src="media/7c6e8a1557a0e4a5f733937dd71a1769.jpg" id="rr-g1-3" style="position:absolute; top:229.79px; left:1444.68px; width:465.32px; height:620.42px">
+</section>
+<section data-i="17" id="rr-g2" data-flat style="background:#ede7dc">
+  <img src="media/a58327fb71331cbd128b71623a2a9d71.jpg" id="rr-g2-0" style="position:absolute; top:226.30px; left:10.00px; width:470.55px; height:627.41px">
+  <img src="media/70388ffb374e4b15b1aba23de1aa1e31.jpg" id="rr-g2-1" style="position:absolute; top:226.30px; left:486.55px; width:470.23px; height:627.41px">
+  <img src="media/66a7167bdee45b07e6cfef7707e073f6.jpg" id="rr-g2-2" style="position:absolute; top:226.30px; left:962.78px; width:470.66px; height:627.41px">
+  <img src="media/bbb78685ae4a9231b677bbcaf5d6748c.jpg" id="rr-g2-3" style="position:absolute; top:226.30px; left:1439.45px; width:470.55px; height:627.41px">
+</section>
+<section data-i="18" id="amz" class="t1 amz" data-transition="fade">
+<div class="side"></div>
+<div class="stage"><img class="in" src="media/b26c711fb4dd2e8f726b435fe68c91b1.jpg" alt=""></div>
+<p class="script">Amazon Prime</p>
+<div class="wbox"><div class="wcover"></div></div>
+</section>
+<section data-i="19" id="amz-g1" data-flat style="background:#ede7dc">
+  <img src="media/ecdd38312f7b62959038ecf4ebbb9b2e.jpg" id="amz-g1-0" style="position:absolute; top:10.00px; left:166.50px; width:790.50px; height:527.00px">
+  <img src="media/f257c8a0156abb31f674d950907b2a9f.jpg" id="amz-g1-1" style="position:absolute; top:10.00px; left:963.00px; width:790.50px; height:527.00px">
+  <img src="media/a8254208f017b6a05ff03acdf2d78b63.jpg" id="amz-g1-2" style="position:absolute; top:543.00px; left:166.50px; width:790.50px; height:527.00px">
+  <img src="media/4f4fc7df09286c06f7d6c903d71537a1.jpg" id="amz-g1-3" style="position:absolute; top:543.00px; left:963.00px; width:790.50px; height:527.00px">
+</section>
+<section data-i="20" id="amz-g2" data-flat style="background:#ede7dc">
+  <img src="media/d20607b0e9d2561c937921780b925742.jpg" id="amz-g2-0" style="position:absolute; top:10.00px; left:342.63px; width:413.13px; height:516.41px">
+  <img src="media/57962f9b9857296ce6ac069733c67b4c.jpg" id="amz-g2-1" style="position:absolute; top:10.00px; left:761.76px; width:396.48px; height:516.41px">
+  <img src="media/098ed172c266fa3cbc23416bf5d9ab95.jpg" id="amz-g2-2" style="position:absolute; top:10.00px; left:1164.24px; width:413.13px; height:516.41px">
+  <img src="media/0e5bed5ea7cb7112e134852ed05e7d90.jpg" id="amz-g2-3" style="position:absolute; top:532.41px; left:342.63px; width:379.92px; height:537.59px">
+  <img src="media/e48921d2ecbf3eb0f4ba4bc6c74ee4bb.jpg" id="amz-g2-4" style="position:absolute; top:532.41px; left:728.56px; width:430.07px; height:537.59px">
+  <img src="media/14e9e15751c34df0120cd78e2b71ecc6.jpg" id="amz-g2-5" style="position:absolute; top:532.41px; left:1164.63px; width:412.74px; height:537.59px">
+</section>
+<section data-i="21" id="amz-g3" data-flat style="background:#ede7dc">
+  <img src="media/e2fe6c54916b296958db8fec41d38fa6.jpg" id="amz-g3-0" style="position:absolute; top:10.00px; left:166.97px; width:790.03px; height:526.69px">
+  <img src="media/7239cdd1b8f0bdb19ecbd2b072ed15b0.jpg" id="amz-g3-1" style="position:absolute; top:10.00px; left:963.00px; width:790.03px; height:526.69px">
+  <img src="media/47516072512bccca971eddd4740da041.jpg" id="amz-g3-2" style="position:absolute; top:542.69px; left:166.97px; width:370.69px; height:527.31px">
+  <img src="media/536dc29e14f5e99db33f9d466341bd8a.jpg" id="amz-g3-3" style="position:absolute; top:542.69px; left:543.66px; width:370.69px; height:527.31px">
+  <img src="media/2d47f6efb085a1ab89772b9e42befc83.jpg" id="amz-g3-4" style="position:absolute; top:542.69px; left:920.36px; width:421.57px; height:527.31px">
+  <img src="media/985f7f6d06cab43a6d24feafb1d6ad0b.jpg" id="amz-g3-5" style="position:absolute; top:542.69px; left:1347.93px; width:405.11px; height:527.31px">
+</section>
+<section data-i="22" id="mr" class="t1 mr" data-transition="fade">
+<div class="side"></div>
+<div class="stage"><img class="in" src="media/1dcbd4f53e4b32336d72596f0cccbeb2.jpg" alt="Material research — glass"></div>
+<p class="script">Material<br>&nbsp;&nbsp;&nbsp;Library<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&amp; Objects</p>
+<div class="wbox"><div class="wcover"></div></div>
+
+</section>
+<section data-i="23" id="mr-p1" class="t1 page" data-transition="fade">
+<img class="mos" src="media/fa6cdf774c56f104cae9e6008f6d2f4c.jpg" alt="Material art direction — bubbles" style="left:51.7px;top:10.0px;width:429.1px;height:538.3px">
+<img class="mos" src="media/3e04168c638b07d2c21c459d96914c87.jpg" alt="Material art direction — sole" style="left:486.8px;top:10.0px;width:421.5px;height:538.3px">
+<img class="mos" src="media/86ddfde3200c5152e39fcf79443add98.jpg" alt="Material art direction — glasscolor" style="left:914.3px;top:10.0px;width:431.8px;height:538.3px">
+<img class="mos" src="media/7cbc106a8154bf7c77f03e650904e180.jpg" alt="Material art direction — mask" style="left:1352.0px;top:10.0px;width:516.3px;height:538.3px">
+<img class="mos" src="media/b1455cc1b0acdeae0da6d6bd980c0eca.jpg" alt="Material art direction — bowl" style="left:51.7px;top:554.3px;width:290.3px;height:515.7px">
+<img class="mos" src="media/555e69688b349f0efc2c3ba7e9c33071.jpg" alt="Material art direction — tubes" style="left:348.0px;top:554.3px;width:501.2px;height:515.7px">
+<img class="mos" src="media/6d32ebde12a70459aafe7d529172f467.jpg" alt="Material art direction — table" style="left:855.2px;top:554.3px;width:506.4px;height:515.7px">
+<img class="mos" src="media/8ca591de8248ab9b1d5c6582a7522aac.jpg" alt="Material art direction — masks" style="left:1367.6px;top:554.3px;width:500.7px;height:515.7px">
+
+</section>
+<section data-i="24" id="sd-p1" class="t1 page" data-transition="fade">
+<img class="mos" src="media/f84e1660105328491b1ab0949eb38dfd.jpg" alt="Set design — fragrance" style="left:206.2px;top:10.0px;width:707.3px;height:1060.0px">
+<img class="mos" src="media/2110776a2e3b3357b15ea849dc91d056.jpg" alt="Set design — lipsticks" style="left:919.5px;top:10.0px;width:794.3px;height:1060.0px">
+
+</section>
+<section data-i="25" id="mr-p3" class="t1 page" data-transition="fade">
+<img class="mos" src="media/f220cb353309e5c9ef97c8d0874954d5.jpg" alt="Material art direction — 3D print" style="left:10.0px;top:204.0px;width:448.1px;height:671.9px">
+<img class="mos" src="media/f2f0dd81ab1fde95be29044468278fc1.jpg" alt="Material art direction — paint" style="left:464.1px;top:204.0px;width:448.4px;height:671.9px">
+<img class="mos" src="media/fe4af85271b8707de84858df80385f86.jpg" alt="Material art direction — Chanel compact in black lacquer" style="left:918.5px;top:204.0px;width:448.0px;height:671.9px">
+<img class="mos" src="media/47c10bacb1d47f80193615a06388d07a.jpg" alt="Material art direction — lipsticks in ice" style="left:1372.5px;top:204.0px;width:537.5px;height:671.9px">
+
+</section>
+<section data-i="26" id="mr-p5" class="t1 page" data-transition="fade">
+<img class="mos" src="media/6f5d2cbef3c0e47278ace8816fe0af4a.jpg" alt="Material — pink glossy sculpture" style="left:29.5px;top:10.0px;width:795.0px;height:1060.0px">
+<img class="mos" src="media/3837517e4ed033af6dbdf6200f2de837.jpg" alt="Material — wavy mirror metal" style="left:830.5px;top:10.0px;width:1060.0px;height:1060.0px">
+
+</section>
+<section data-i="27" id="mr-p4" class="t1 page" data-transition="fade">
+<img class="mos" src="media/f29b5d1a5e951fe933464049329fe170.jpg" alt="Material art direction — glass sphere in water" style="left:10px;top:10px;width:1900px;height:1060px">
+
+</section>
+<section data-i="28" id="hermes" class="t1 hermes" data-transition="fade">
+<div class="side"></div>
+<div class="stage">
+<div class="in cropbox" style=";overflow:hidden"><img style="position:absolute;left:0;top:0;width:100%;height:100%;object-fit:cover;object-position:45.188% 0.448%;transform:scale(1.206);transform-origin:45.188% 0.448%"  src="media/2089ecc19fb588a1b8b237da3aaa697b.jpg" alt="Hermès window — hourglass" data-crop="1.206 45.188% 0.448%"></div>
+</div>
+<p class="script" aria-label="Hermès">Herm<span class="eg">e</span>s</p>
+<div class="wbox"><div class="wcover"></div></div>
+
+</section>
+<section data-i="29" id="hermes-plast" class="t1 page" data-transition="fade">
+<img class="mos" src="media/80868bd192c6d3d63fb6bdb5ab60ee23.jpg" alt="Melted plastic — white splash" style="left:10.0px;top:192.0px;width:458.8px;height:695.9px">
+<img class="mos" src="media/6af8119e5bb3e3f41cb7aae3a1ef0c5d.jpg" alt="Melted plastic — blue and orange" style="left:474.8px;top:192.0px;width:495.0px;height:695.9px">
+<img class="mos" src="media/d363921b0040862e7f9fe41f35a8a8f2.jpg" alt="Melted plastic — dark blue and purple" style="left:975.8px;top:192.0px;width:464.0px;height:695.9px">
+<img class="mos" src="media/e31379c8d7be96936e6e71ed91070d7e.jpg" alt="Melted plastic — orange and black" style="left:1445.7px;top:192.0px;width:464.3px;height:695.9px">
+
+</section>
+<section data-i="30" id="hermes-vit" class="t1 page" data-transition="fade">
+<img class="mos" src="media/0ef89a36e1022738d33cbb725a782ce3.jpg" alt="Layered sculpture, painted" style="left:10.0px;top:167.4px;width:496.9px;height:745.3px">
+<img class="mos" src="media/b47d7b57a15c584a3028fc6478e49b0c.jpg" alt="Chrome sculpture" style="left:512.9px;top:167.4px;width:496.7px;height:745.3px">
+<img class="mos" src="media/2891f779800747785a314d38abe96559.jpg" alt="Hermès window — chrome sculptures, render" style="left:1015.5px;top:167.4px;width:894.5px;height:745.3px">
+
+</section>
+<section data-i="31" id="om-hermes" class="t1 page" data-transition="fade">
+<img class="mos" src="media/29d432c3cda1b74136cc46e7252f31ef.jpg" alt="Hermès — column" style="left:10.0px;top:110.3px;width:295.7px;height:453.2px">
+<img class="mos" src="media/5dfeeb810ac20c10a1f046a0c6c60dcb.jpg" alt="Hermès — capital" style="left:311.7px;top:110.3px;width:301.8px;height:453.2px">
+<img class="mos" src="media/be37d6e54c233a026a56c893ab3a7374.jpg" alt="Hermès — bag" style="left:10.0px;top:569.4px;width:603.6px;height:400.3px">
+<img class="mos" src="media/4550084b22ab13b63efc64264c9c49ff.jpg" alt="Hermès — stack" style="left:619.6px;top:110.3px;width:487.4px;height:859.5px">
+<img class="mos" src="media/e5e25ec507c6c7cc7ec4b00b498751c5.jpg" alt="Hermès — red" data-crop="1 0% 50%" style="object-position:0% 50%;left:1113.0px;top:110.3px;width:797.0px;height:859.5px">
+
+</section>
+<section data-i="32" id="hermes-p4" class="t1 page" data-transition="fade">
+<img class="mos" src="media/6fdc3756376f8b6a34d8b3e8d9a2d779.jpg" alt="Hermès — striped window" style="object-position:50% 24.295%;left:10.0px;top:36.2px;width:1339.8px;height:1007.6px;object-position:center 25%" data-crop="1 50% 24.295%">
+<img class="mos" src="media/2089ecc19fb588a1b8b237da3aaa697b.jpg" alt="Hermès — glass sphere" style="left:1355.8px;top:36.2px;width:554.2px;height:1007.6px">
+
+</section>
+<section data-i="33" id="hermes-p5" class="t1 page" data-transition="fade">
+<img class="mos" src="media/aa104f21c87762d5ffd1e07c291610d6.jpg" alt="Hermès window — chrome tower on stripes" style="left:10.0px;top:67.9px;width:629.3px;height:944.2px">
+<img class="mos" src="media/f7018e9c770734a335349d11caa1ebb2.jpg" alt="Hermès window — chrome detail" style="left:645.3px;top:67.9px;width:629.3px;height:944.2px">
+<img class="mos" src="media/e2054b7c17d4c1abe54ae2fa252e2c57.jpg" alt="Hermès window — chrome spinning top" style="left:1280.6px;top:67.9px;width:629.4px;height:944.2px">
+
+</section>
+<section data-i="34" id="hermes-film" class="t1 page" data-transition="fade">
+<video src="media/f42c30d04e78a0019d3b35e9b146c145.mp4" poster="media/3cc1553886b19f1be43ab8b633341b27.jpg" playsinline preload="auto" muted loop class="mos" style="object-fit:cover;left:10px;top:10.0px;width:1273px;height:716.0px"></video>
+<img class="mos" src="media/20422005c39086f206ec0144667c9e35.jpg" alt="Hermès — leather" style="left:10px;top:732.0px;width:633px;height:338.0px">
+<img class="mos" src="media/b5b11a81e11f1486414a19524317aeea.jpg" alt="Hermès — zip detail" style="left:649px;top:732.0px;width:634px;height:338.0px">
+<img class="mos" src="media/23fb7df5af5513c309f177065a37a940.jpg" alt="Hermès — strap detail" style="left:1289px;top:10.0px;width:621px;height:349.3px">
+<img class="mos" src="media/921d2e8f8b0f0919b4eda7ffcf458331.jpg" alt="Hermès — woven strap" style="left:1289px;top:365.3px;width:621px;height:349.3px">
+<img class="mos" src="media/2611361e722de23636663b39fe7e1c6a.jpg" alt="Hermès — bag in the sky" style="left:1289px;top:720.7px;width:621px;height:349.3px">
+
+</section>
+<section data-i="35" id="loewe" class="t1 loewe" data-transition="fade">
+<div class="side"></div>
+<div class="stage"><video src="media/76329a32e433e2819e91638a5acc1201.mp4" poster="media/1e7c112c3b6a473ea90ceaf896df005a.jpg" playsinline preload="auto" muted loop class="in"></video></div>
+<p class="script">Loewe</p>
+<div class="wbox"><div class="wcover"></div></div>
+
+</section>
+<section data-i="36" id="loewe-p1" class="t1 page" data-transition="fade">
+<video src="media/e1dbcb49c3bedfc1e20324e01d0471e6.mp4" poster="media/8d12189e8207ee73bd8acd1c371c3ceb.jpg" playsinline preload="auto" muted loop class="mos" style="object-fit:cover;left:59.6px;top:10.0px;width:596.2px;height:1060.0px"></video>
+<video src="media/a5367801eaed13f824153c107c208f45.mp4" poster="media/41ea215bcf55b434a9e34ad92b26c594.jpg" playsinline preload="auto" muted loop class="mos" style="object-fit:cover;left:661.9px;top:10.0px;width:596.2px;height:1060.0px"></video>
+<video src="media/543a3eb94e786707dfeca9ba7c2eef00.mp4" poster="media/65bc31251f25300fe8dbf3517dde307d.jpg" playsinline preload="auto" muted loop class="mos" style="object-fit:cover;left:1264.1px;top:10.0px;width:596.2px;height:1060.0px"></video>
+
+</section>
+<section data-i="37" id="loewe-p2" class="t1 page" data-transition="fade">
+<video src="media/9e1c3361067f4fdceaf4b7d8f114d6d0.mp4" poster="media/bfb2f366147e31956d06367032de9ad0.jpg" playsinline preload="auto" muted loop class="mos" style="object-fit:cover;left:109.0px;top:10.0px;width:848.0px;height:1060.0px"></video>
+<video src="media/3ec1930cdb64d0f74629abe7272b4ea2.mp4" poster="media/5114bb142f820f3d68610a445a0385a9.jpg" playsinline preload="auto" muted loop class="mos" style="object-fit:cover;left:963.0px;top:10.0px;width:848.0px;height:1060.0px"></video>
+
+</section>
+<section data-i="38" id="yp" class="t1 yp" data-transition="fade">
+<div class="side"></div>
+<div class="stage">
+<img class="in" src="media/f55ddfbfaec3e28552a9d5c48370414b.jpg" alt="Y/Project collage, close-up">
+</div>
+<p class="script">Y/Project</p>
+<div class="wbox"><div class="wcover"></div></div>
+
+</section>
+<section data-i="39" id="yp-p1" class="t1 page" data-transition="fade">
+<img class="mos" src="media/7c567d930de915c970559e47f1b25f6c.jpg" alt="Y/Project — Collage close-up" style="left:10px;top:10px;width:620px;height:1060px"><img class="mos" src="media/68486b145e8cbacafec664be4d007639.jpg" alt="Y/Project — Browns façade, front" style="left:636px;top:10px;width:660px;height:527px"><img class="mos" src="media/ba415256a2873f2065ebf22bf5bba106.jpg" alt="Y/Project — Browns window" style="left:636px;top:543px;width:660px;height:527px"><img class="mos" src="media/fe8c452ac18e852ba639dcbd15aa1b60.jpg" alt="Y/Project — Y/Project door" style="left:1302px;top:10px;width:608px;height:1060px">
+
+</section>
+<section data-i="40" id="om-dark" class="t1 page" data-transition="fade"><img class="mos" src="media/c73f31a80c0e9f7c38d8dcbe0799fd96.jpg" alt="Dark objects" style="left:10px;top:10px;width:1214px;height:1060px"><img class="mos" src="media/18c6c42efefdb25642ff4a4c70922c50.jpg" alt="Sculpture worn as jewellery, front" style="left:1230px;top:10px;width:680px;height:527px"><img class="mos" src="media/0e3c61a05f2c7f3b1e49ab80382508bb.jpg" alt="Sculpture worn as jewellery, profile" style="left:1230px;top:543px;width:680px;height:527px">
+
+</section>
+<section data-i="41" id="acne" class="t1 acne" data-transition="fade">
+<div class="side"></div>
+<div class="stage">
+<img class="in" src="media/740b7f61a7d47d3ec1714774dddc8ef0.jpg" alt="Acne Paper — Stockholm window">
+</div>
+<p class="script">Acne Paper</p>
+<div class="wbox"><div class="wcover"></div></div>
+
+</section>
+<section data-i="42" id="acne-process" class="t1 page" data-transition="fade">
+<img class="mos" src="media/ee761b7a4f08c80414e4bbd7c5a6485e.jpg" alt="Acne Paper process — Shape studies in Houdini" style="left:10.0px;top:12.6px;width:833.1px;height:622.8px">
+<video src="media/ee364ebbbc6c9992981c3b31f094c766.mp4" poster="media/43d339e6428daf127cf0e65959fce078.jpg" playsinline preload="auto" muted loop class="mos" style="object-fit:cover;left:849.1px;top:12.6px;width:622.8px;height:622.8px"></video>
+<img class="mos" src="media/f0136165d5bcaf9b4c31b1ef44eb459d.jpg" alt="Acne Paper process — Real paper, A1 print test" style="left:1477.9px;top:12.6px;width:432.1px;height:622.8px">
+<img class="mos" src="media/f6ee64a4e589adfbf3579f54e94eca74.jpg" alt="Acne Paper process — In-situ mock-up of the windows" style="left:10.0px;top:641.4px;width:583.5px;height:426.1px">
+<video src="media/8fa60c029f89c38de991009cfe752dda.mp4" poster="media/e88cade5ff59ddfa4c70878a66b0578f.jpg" playsinline preload="auto" muted loop class="mos" style="object-fit:cover;left:599.5px;top:641.4px;width:363.1px;height:426.1px"></video>
+<div class=" cropbox" style="position:absolute;bottom:10px;width:416px;height:429px;box-sizing:border-box;left:971px;overflow:hidden"><video src="media/d0e68662d0b8ae635cc6c255f73d6b7f.mp4" poster="media/ab7e18093c3ed05415a95955a5c719d3.jpg" playsinline preload="auto" muted loop style="position:absolute;left:0;top:0;width:100%;height:100%;object-fit:cover;object-position:9.297% 65.777%;transform:scale(1.2436);transform-origin:9.297% 65.777%" id="85d67ddd" data-crop="1.2436 9.297% 65.777%" ></div></video>
+
+</section>
+<section data-i="43" id="acne-p1" class="t1 page" data-transition="fade">
+<img class="mos" src="media/14ad4c8fb2c90ee13410d3d0c8a9b086.jpg" alt="Acne Paper — Key visual, pink" style="left:10.0px;top:146.7px;width:629.3px;height:786.7px">
+<img class="mos" src="media/20a49ff60ff5292ac1b06c8d5848656a.jpg" alt="Acne Paper — Detail" style="left:645.3px;top:146.7px;width:629.3px;height:786.7px">
+<img class="mos" src="media/3e401497b3889ff2ac0e322f8401a9b6.jpg" alt="Acne Paper — Key visual, white" style="left:1280.7px;top:146.7px;width:629.3px;height:786.7px">
+
+</section>
+<section data-i="44" id="acne-p2" class="t1 page" data-transition="fade">
+<div class="spread w45"><img src="media/578f9b3bb673f9fb63fda8d2af6353e6.jpg" alt="Acne Paper — Tokyo window"><img src="media/2dfa0168aa3dc7658ac6cb191796de27.jpg" alt="Acne Paper — New York window"></div>
+
+</section>
+<section data-i="45" id="acne-p3" class="t1 page" data-transition="fade">
+<div class="spread w45"><img src="media/0e774cdb15d0c954c33d46028159fb04.jpg" alt="Acne Paper — West Hollywood window"><img src="media/66de00831ab4d527989984d733e8f318.jpg" alt="Acne Paper — Seoul window"></div>
+
+</section>
+<section data-i="46" id="lp" class="t1 lp" data-transition="fade">
+<div class="side"></div>
+<div class="stage"><img class="in" src="media/1117ae8839b363d60b10297f8dedb7cc.jpg" alt="La Prairie — golden sphere"></div>
+<p class="script">La Prairie</p>
+<div class="wbox"><div class="wcover"></div></div>
+
+</section>
+<section data-i="47" id="lp-p2" class="t1 page" data-transition="fade">
+<img class="mos" src="media/b85bfc00ae906fd5f8e59ea5e8cdd039.jpg" alt="La Prairie — face" style="left:10.0px;top:10px;width:672.6px;height:1060px">
+<img class="mos" src="media/56d4799ce1aef4eb0faa0c74dfe31357.jpg" alt="La Prairie — expo" style="left:688.6px;top:10px;width:1221.4px;height:1060px">
+
+</section>
+<section data-i="48" id="lp-p1" class="t1 page" data-transition="fade">
+<img class="mos" src="media/2bfa6603a52887d97120915f7910eb9f.jpg" alt="La Prairie — black 3D print, circles" style="left:238.5px;top:10.0px;width:351.4px;height:527.0px">
+<img class="mos" src="media/25517a7f93864b3bd55effa37f3934d3.jpg" alt="La Prairie — black 3D print, cracks in four panels" style="left:595.8px;top:10.0px;width:358.4px;height:527.0px">
+<img class="mos" src="media/159b8439f7a3fe88af10cbea068aefc3.jpg" alt="La Prairie — black 3D print, branching crack" style="left:238.6px;top:543.0px;width:358.4px;height:527.0px">
+<img class="mos" src="media/cee7ace04bffaeed39d16f5013117f5f.jpg" alt="La Prairie — black 3D print, lines" style="left:603.0px;top:543.0px;width:351.0px;height:527.0px">
+<img class="mos" src="media/1291fab458288add8447ff15d6f33875.jpg" alt="La Prairie — electric arc" style="left:960.2px;top:10.0px;width:721.3px;height:1060.0px">
+
+</section>
+<section data-i="49" id="lp-p3" class="t1 page" data-transition="fade">
+<img class="mos" src="media/49a13d82b53c95c54c2783c141aa8286.jpg" alt="La Prairie — cell, gold" style="left:10.0px;top:220.6px;width:496.5px;height:638.8px">
+<img class="mos" src="media/2b71149ad1709e6a5de99578f0338efd.jpg" alt="La Prairie — spheres" style="left:512.5px;top:220.6px;width:434.0px;height:638.8px">
+<img class="mos" src="media/97abd00351926802ed57460d651cf056.jpg" alt="La Prairie — cell, green" style="left:952.6px;top:220.6px;width:472.4px;height:638.8px">
+<img class="mos" src="media/4bd1aa464c5045ff9cae00bda1b44b31.jpg" alt="La Prairie — sturgeon" style="left:1430.9px;top:220.6px;width:479.1px;height:638.8px">
+
+</section>
+<section data-i="50" id="fl" class="t1 fl" data-transition="fade">
+<div class="side"></div>
+<div class="stage"><img class="in" src="media/0f44e6ffc95d023154fa9488e4312e61.jpg" alt="From Left to Right — metro, black and white"></div>
+<p class="script">From Left<br>&nbsp;&nbsp;&nbsp;&nbsp;to Right</p>
+<div class="wbox"><div class="wcover"></div></div>
+
+</section>
+<section data-i="51" id="fl-ref" class="t1 page" data-transition="fade">
+<img class="mos" src="media/056b5735c5498b098bfdec1a36786560.jpg" alt="From Left to Right — reference, light trails" style="left:310.7px;top:10.0px;width:1298.5px;height:718.4px">
+<img class="mos" src="media/2996a927092ec57ded4bdb2b5658e1dc.jpg" alt="From Left to Right — reference, light trails over water" style="left:310.7px;top:734.4px;width:665.8px;height:335.6px">
+<img class="mos" src="media/cd4b89f353201a75cb23d8c0e1e3bd4f.jpg" alt="From Left to Right — reference, dancer" style="left:982.5px;top:734.4px;width:410.4px;height:335.6px">
+<img class="mos" src="media/b7f6c4c4d8ac401aed7532b55c61527d.jpg" alt="From Left to Right — reference, lines" style="left:1398.9px;top:734.4px;width:210.4px;height:335.6px">
+
+</section>
+<section data-i="52" id="fl-metro" class="t1 page" data-transition="fade">
+<img class="mos" src="media/f14e26029a266959e01b561e70ed9842.jpg" alt="From Left to Right — metro test, colour 1" style="left:257.6px;top:10.0px;width:699.4px;height:393.4px">
+<img class="mos" src="media/1102e3b37044e80bec77c26c03bb8e0d.jpg" alt="From Left to Right — metro test, colour 4" style="left:963.0px;top:10.0px;width:699.4px;height:393.4px">
+<img class="mos" src="media/12879e2e65ef712c5792577327ce40ac.jpg" alt="From Left to Right — metro, black and white 1" style="left:257.6px;top:409.4px;width:464.3px;height:261.2px">
+<img class="mos" src="media/dbb78f8793346d3db4410fd1a561984b.jpg" alt="From Left to Right — metro, black and white 3" style="left:727.9px;top:409.4px;width:464.3px;height:261.2px">
+<img class="mos" src="media/0f44e6ffc95d023154fa9488e4312e61.jpg" alt="From Left to Right — metro, black and white 4" style="left:1198.1px;top:409.4px;width:464.3px;height:261.2px">
+<img class="mos" src="media/4f81346df6a305c35f35bc318dd3bfb1.jpg" alt="From Left to Right — metro deformation 1" style="left:257.6px;top:676.6px;width:699.4px;height:393.4px">
+<img class="mos" src="media/1479af0f4d877943eeeda1bcced3ddfa.jpg" alt="From Left to Right — metro deformation 2" style="left:963.0px;top:676.6px;width:699.4px;height:393.4px">
+
+</section>
+<section data-i="53" id="fl-smoke" class="t1 page" data-transition="fade">
+<img class="mos" src="media/eab3b487a52a2614a964049ea57ba87d.jpg" alt="From Left to Right — smoke 1" style="left:10.0px;top:221.0px;width:629.3px;height:354.0px">
+<img class="mos" src="media/9fa51c48564e8f908ffd306829f33fb3.jpg" alt="From Left to Right — smoke 2" style="left:645.3px;top:221.0px;width:629.3px;height:354.0px">
+<img class="mos" src="media/998672c2a67dcfc5275ff0e05d3f7eea.jpg" alt="From Left to Right — smoke 3" style="left:1280.7px;top:221.0px;width:629.3px;height:354.0px">
+<video src="media/9acd10f096dd4868381f9e8c434ab7dc.mp4" poster="media/7fa21c66bfd45d3c29b4ced3261096ea.jpg" playsinline preload="auto" muted loop class="mos" style="object-fit:cover;left:10.0px;top:581.0px;width:492.2px;height:277.9px"></video>
+<video src="media/f2e613bf14107eda0552b3b4dec6081b.mp4" poster="media/80f087cdcafa19666cb0e740d9ce733d.jpg" playsinline preload="auto" muted loop class="mos" style="object-fit:cover;left:508.2px;top:581.0px;width:401.6px;height:277.9px"></video>
+<video src="media/e9be707f6b1bac8847da1bd4468cc6a3.mp4" poster="media/5042a1dce036b72d00634cfba2a02876.jpg" playsinline preload="auto" muted loop class="mos" style="object-fit:cover;left:915.8px;top:581.0px;width:494.1px;height:277.9px"></video>
+<video src="media/0f4129b5948dd02f8e1c76baaad14221.mp4" poster="media/e986165943ee9f615a28744c0343febb.jpg" playsinline preload="auto" muted loop class="mos" style="object-fit:cover;left:1415.9px;top:581.0px;width:494.1px;height:277.9px"></video>
+
+</section>
+<section data-i="54" id="fl-water" class="t1 page" data-transition="fade">
+<video src="media/0ebbe28f38e0004887229b80123b64a8.mp4" poster="media/8f58fda11546fb49e4f1d0bb23243972.jpg" playsinline preload="auto" muted loop class="mos" style="object-fit:cover;left:10.0px;top:139.2px;width:1900.0px;height:801.6px"></video>
+
+</section>
+<section data-i="55" id="fl-water2" class="t1 page" data-transition="fade">
+<img class="mos" src="media/1dbcc254c60a3b752d65fff3f1c8c8f0.jpg" alt="From Left to Right — particle water test 1" style="left:10.0px;top:182.7px;width:687.4px;height:392.9px">
+<img class="mos" src="media/e691817606dccb4c2b22fffd15cb53df.jpg" alt="From Left to Right — particle water test 2" style="left:703.4px;top:182.7px;width:409.9px;height:392.9px">
+<img class="mos" src="media/3e67b902f6d19f451dec1658ac732782.jpg" alt="From Left to Right — particle water test 3" style="left:1119.3px;top:182.7px;width:790.7px;height:392.9px">
+<img class="mos" src="media/aa9a6cf27fde34adcba4b2eae178ea7b.jpg" alt="From Left to Right — particle water test 4" style="left:10.0px;top:581.6px;width:639.1px;height:315.6px">
+<img class="mos" src="media/7110dc59da0320f0246a43b86d82e655.jpg" alt="From Left to Right — particle water test 5" style="left:655.1px;top:581.6px;width:634.1px;height:315.6px">
+<img class="mos" src="media/39ddd5c5dd8abbb0df8e3cac4c099c14.jpg" alt="From Left to Right — particle water test 6" style="left:1295.2px;top:581.6px;width:614.8px;height:315.6px">
+
+</section>
+<section data-i="56" id="fl-result" class="t1 page" data-transition="fade">
+<video src="media/4f06c26654f906675a19d0f50978711d.mp4" poster="media/e05e4429d4c7cefa322d01bff3027ca1.jpg" playsinline preload="auto" muted loop class="mos" style="object-fit:cover;left:17.8px;top:10.0px;width:1884.4px;height:1060.0px"></video>
+
+</section>
+<section data-i="57" id="fp" class="t1 fp" data-transition="fade">
+<div class="side"></div>
+<div class="stage"><img class="in" src="media/b3c970ac940a234ebbe3aeb9784a0d16.jpg" alt="Poster — 고요한 밤"></div>
+<p class="script">Font<br>&nbsp;&nbsp;&nbsp;&amp; Poster</p>
+<div class="wbox"><div class="wcover"></div></div>
+
+</section>
+<section data-i="58" id="5a985797" data-flat style="background:#ede7dc">
+  <img src="media/b3c970ac940a234ebbe3aeb9784a0d16.jpg" alt="Poster — 고요한 밤" id="5370b4d4" style="position:absolute; top:10px; left:116.14px; width:800px; height:1060px">
+  <video src="media/a910251f004b3f544966b2d711966790.mp4" poster="media/3182d47f17fae5c2d9bc6769d24217aa.jpg" playsinline preload="auto" muted loop id="3f065ecd" style="object-fit:cover;position:absolute; top:10px; left:922.14px; width:596.25px; height:1060px"></video>
+  <img src="media/6587b719121451dcee435407ec553884.webp" id="db5ded6a" style="position:absolute; top:10px; left:1524.39px; width:279.47px; height:349.33px">
+  <img src="media/f6b087f75b2c14308e1b05aef818ccbe.webp" id="957a631a" style="position:absolute; top:365.33px; left:1524.39px; width:279.47px; height:349.33px">
+  <img src="media/642805dc0cff069d986b5a2930b41e3b.webp" id="64e38bd9" style="position:absolute; top:720.67px; left:1524.39px; width:279.47px; height:349.33px">
+</section>
+<section data-i="59" id="fp-p2" class="t1 page" data-transition="fade">
+<img class="mos" src="media/6abf011a129c7192ebbd0fa4ccf8373e.jpg" alt="Poster — Une bouteille à la mer" style="left:100.3px;top:10.0px;width:832.5px;height:1060.0px">
+<video src="media/3436bb205fa3592fa3cf852027262cc6.mp4" poster="media/46060d710fd894e8509d445a99f31148.jpg" playsinline preload="auto" controls data-click id="646030a1" style="object-fit:cover;position:absolute; left:1222.9px; top:10.0px; width:596.7px; height:1060.0px"></video>
+<img src="media/e24f6f9fedebacec9401682af36b7341.jpg" id="73708527" style="position:absolute; left:938.8px; top:10.0px; width:278.1px; height:349.3px">
+<img src="media/c84489bc3aafa1452bbadce92163dcd9.webp" id="144376f8" style="position:absolute; left:938.8px; top:720.7px; width:278.1px; height:349.3px">
+<img src="media/29fad0c17e978822a3a8dbc568431663.webp" id="9902e10d" style="position:absolute; left:938.8px; top:365.3px; width:278.1px; height:349.3px">
+
+</section>
+<section data-i="60" id="ai" class="t1 ai" data-transition="fade">
+<div class="side"></div>
+<div class="stage"><img class="in" src="media/8bb238fb741e43d7bd1168e096b08c98.jpg" alt="Aichmophobia — bouquet"></div>
+<p class="script">Aichmophobia</p>
+<div class="wbox"><div class="wcover"></div></div>
+
+</section>
+<section data-i="61" id="ai-ref" class="t1 page" data-transition="fade">
+<p class="refnote">Influenced by<br>&nbsp;&nbsp;&nbsp;&nbsp;Bruno Munari</p>
+<img class="mos" src="media/4b9e9b522886d60978f7093568de99b1.jpg" alt="Reference — Les fourchettes de Munari, book" style="left:586.0px;top:55.0px;width:280.2px;height:591.5px">
+<img class="mos" src="media/f4a96e20dcef6c5421850a554537c5b9.jpg" alt="Reference — Munari fork drawings" style="left:872.2px;top:55.0px;width:588.2px;height:591.5px">
+<img class="mos" src="media/0d2ec088fd7303c7939bc3c34f1010b1.jpg" alt="Reference — bent fork" style="left:1466.4px;top:55.0px;width:443.6px;height:591.5px">
+<img class="mos" src="media/258e8823b1a3417f1ce6f4babb4ca96e.jpg" alt="Reference — three forks" style="left:586.0px;top:652.5px;width:360.3px;height:372.6px">
+<img class="mos" src="media/70f745362256d8662f989c7a3a557d0e.jpg" alt="Reference — bent fork, close" style="left:952.3px;top:652.5px;width:372.6px;height:372.6px">
+<img class="mos" src="media/ab6db56533d1987ec7b2cb76a0d36494.jpg" alt="Reference — fork bracelet" style="left:1330.9px;top:652.5px;width:579.1px;height:372.6px">
+
+</section>
+<section data-i="62" id="ai-p1" class="t1 page" data-transition="fade">
+<img class="mos" src="media/3cb7e4cff9a4c7b7a937c9b1c1adff80.jpg" alt="Aichmophobia — hanging fruit" id="e0e9f91f" style="left:29.5px;top:10.0px;width:1060.0px;height:1060.0px">
+<img class="mos" src="media/8589a33ef9e3a60295e4b1503d71f85c.jpg" alt="Aichmophobia — shells" style="left:1095.5px;top:10.0px;width:795.0px;height:1060.0px">
+
+</section>
+<section data-i="63" id="ai-p3" class="t1 page" data-transition="fade">
+<img class="mos" src="media/ae0a5614b936d0c7a9e55474d86217fa.jpg" alt="Aichmophobia — smoker, white" id="ad384a5c" style="left:10.0px;top:13.9px;width:1052.2px;height:1052.2px">
+<img class="mos" src="media/7bc3eba2be3bc87bc1a861e74d20d3bf.jpg" alt="Aichmophobia — final poster, Allergy-Friendly Feast" style="left:1068.2px;top:13.9px;width:841.8px;height:1052.2px">
+
+</section>
+<section data-i="64" id="fp-p3" class="t1 page" data-transition="fade">
+<img class="mos" src="media/d3395365eb7e1e217a40e10f83e56e9f.png" alt="Font — chrome calligraphic logo" style="left:301.0px;top:10.0px;width:1318.1px;height:509.4px">
+<img class="mos" src="media/c2cd11a9e98d113537c3791113f5de42.jpg" alt="NEWBEAT — album covers" style="left:10.0px;top:525.4px;width:544.6px;height:544.6px">
+<video src="media/7dd44f91cf2c830e9cde2c2403afa9bd.mp4" poster="media/6915aaf3e5152cadc29e2f8d79c450b5.jpg" playsinline preload="auto" muted loop class="mos" style="object-fit:cover;left:560.6px;top:525.4px;width:544.6px;height:544.6px"></video>
+<img class="mos" src="media/2b504be5d4577e13ad6594d76ef86848.jpg" alt="NEWBEAT — showcase stage" style="left:1111.2px;top:525.4px;width:798.8px;height:544.6px">
+
+</section>
+<section data-i="65" id="fp-p4" class="t1 page" data-transition="fade">
+<img class="mos" src="media/6e2d5245af8569c0fa2161836feddca9.jpg" alt="Princess=Kiss — lipstick, three frames" style="left:10.5px;top:10.0px;width:593.0px;height:1060.0px">
+<video src="media/3788a1e1d842b19f3a288eb2897b9c0a.mp4" poster="media/2f1bac588eb8d050b7b0bbb992e0543d.jpg" playsinline preload="auto" muted loop class="mos" style="object-fit:cover;left:609.5px;top:10.0px;width:645.3px;height:484.0px"></video>
+<img class="mos" src="media/778e79f3e0a37d29bbc7e1e3843faaf0.jpg" alt="Princess=Kiss — Royal Kit" style="left:1260.8px;top:10.0px;width:648.8px;height:484.0px">
+<img class="mos" src="media/6131c4d963a5dc13e0d8dad353808397.jpg" alt="Princess=Kiss — Magic Mirror Balm" style="left:609.5px;top:500.0px;width:531.1px;height:396.3px">
+<img class="mos" src="media/d5e3beec76d64fc85dbf5f0277809312.jpg" alt="Princess=Kiss — lips in the clouds" style="left:1146.6px;top:500.0px;width:762.9px;height:396.3px">
+<img class="mos" src="media/9be4f33e7cedbf7ee98f7375dac5df29.jpg" alt="Princess=Kiss — lipstick, pink powder" style="left:609.5px;top:902.3px;width:327.0px;height:167.7px">
+<img class="mos" src="media/d2f10db44129d1dabded04634b0c31a4.jpg" alt="Princess=Kiss — compact on water" style="left:942.4px;top:902.3px;width:327.3px;height:167.7px">
+<img class="mos" src="media/eb087cffccac3643b199306e8da40f06.jpg" alt="Princess=Kiss — compact in a yellow rose" style="left:1275.8px;top:902.3px;width:302.5px;height:167.7px">
+<img class="mos" src="media/da48c7dcb728a3eb411bae5d79ecc57c.jpg" alt="Princess=Kiss — lipstick, pink cloud" style="left:1584.3px;top:902.3px;width:325.2px;height:167.7px">
+
+</section>
+<section data-i="66" id="anti" class="t1 anti" data-transition="fade">
+<div class="side"></div>
+<div class="stage"><img class="in" src="media/07670f820e753cfe624f8cab18e814c5.jpg" alt=""></div>
+<p class="script">Anti</p>
+<div class="wbox"><div class="wcover"></div></div>
+
+</section>
+<section data-i="67" id="anti-p2" class="t1 page" data-transition="fade">
+<video src="media/4efc48b1161856910937746a1b1253fa.mp4" poster="media/cb939f0bab4048ee4814c7e0ebfcdf60.jpg" playsinline preload="auto" muted loop class="mos" style="object-fit:cover;left:10.0px;top:10.0px;width:470.5px;height:592.0px"></video>
+<video src="media/c02144fd002a14f2172bcc152c534f9b.mp4" poster="media/3599cf8ce5b674c45b950ac2947ab96f.jpg" playsinline preload="auto" muted loop class="mos" style="object-fit:cover;left:486.5px;top:10.0px;width:470.5px;height:592.0px"></video>
+<video src="media/98c938cc6b4e1134d5b61fe9a490c5ac.mp4" poster="media/ee8c897db3a47811ebb8d51bb5165d09.jpg" playsinline preload="auto" muted loop class="mos" style="object-fit:cover;left:963.0px;top:10.0px;width:470.5px;height:592.0px"></video>
+<video src="media/1a89539c3bcae67149f1cd2392375662.mp4" poster="media/6a1573b54eab2d097f1b193380888ea0.jpg" playsinline preload="auto" muted loop class="mos" style="object-fit:cover;left:1439.5px;top:10.0px;width:470.5px;height:592.0px"></video>
+<img class="mos" src="media/f011b75db4a15717b67533cb094dc6f8.jpg" alt="" style="left:10.0px;top:608.0px;width:311.7px;height:462.0px">
+<img class="mos" src="media/0e6aba7971eca6f1979e12a48fca902d.jpg" alt="" style="left:327.7px;top:608.0px;width:311.7px;height:462.0px">
+<img class="mos" src="media/c2686a0ec9122289cc28577768e84663.jpg" alt="" style="left:645.3px;top:608.0px;width:311.7px;height:462.0px">
+<img class="mos" src="media/145af90dc979b6d52585fad3d31939fa.jpg" alt="" style="left:963.0px;top:608.0px;width:311.7px;height:462.0px">
+<img class="mos" src="media/625cb132323400c1d7f360cb2d605cfd.jpg" alt="" style="left:1280.7px;top:608.0px;width:311.7px;height:462.0px">
+<img class="mos" src="media/ad4a8c020cf53b16ab0542591e1ccb55.jpg" alt="" style="left:1598.3px;top:608.0px;width:311.7px;height:462.0px">
+
+</section>
+<section data-i="68" id="masks-cover" class="t1" data-transition="fade">
+<div class="side"></div>
+<div class="stage"><img class="in" src="media/34c64c86b0c2a945192b098752e3d44d.jpg" alt="Mask — 3D print on spring"></div>
+<p class="script">Masks</p>
+<div class="wbox"><div class="wcover"></div></div>
+
+</section>
+<section data-i="69" id="3417a582" data-flat style="background:#ede7dc">
+  <img src="media/3be9b67845c4aa3de891a5d8df56ee80.jpg" id="4234d448" style="position:absolute; left:605.9px; top:97.4px; width:589.9px; height:885.3px">
+  <img src="media/9e14daf8a762b9964c845e476eeec977.jpg" id="25b53bef" style="position:absolute; left:10.0px; top:97.4px; width:589.9px; height:885.3px">
+  <img src="media/9c2a58e797d3e0f52477e603cc909109.jpg" id="923aaba3" style="position:absolute; left:1201.8px; top:97.4px; width:708.2px; height:885.3px">
+</section>
+<section data-i="70" id="ab9222e0" data-flat style="background:#ede7dc">
+  <img src="media/81afc0365837d8ad2ba6a00c602c7e5c.png" id="c80e8dad" style="position:absolute; top:10.00px; left:273.06px; width:309.83px; height:350.03px">
+  <img src="media/864bc0445d2b138feb0727cbfbbdecb9.png" id="5044605c" style="position:absolute; top:10.00px; left:588.89px; width:228.81px; height:350.03px">
+  <img src="media/88ad7298c45de9ccacd7fdb11b3055eb.png" id="f3c4f6e9" style="position:absolute; top:10.00px; left:823.71px; width:261.08px; height:350.03px">
+  <img src="media/9bf629c62c3eb8497afa66d8f1ca39e1.png" id="262a8de8" style="position:absolute; top:10.00px; left:1090.79px; width:268.34px; height:350.03px">
+  <img src="media/bea88cf87ad6c9fcbb5d33aea7179ffa.png" id="2a1b67c7" style="position:absolute; top:10.00px; left:1365.13px; width:281.81px; height:350.03px">
+  <img src="media/33546699b26505ca6c600c8631cf057d.png" id="1f4f9aba" style="position:absolute; top:366.03px; left:273.06px; width:215.61px; height:346.59px">
+  <img src="media/7710ee8c169eb4d05ab8c1b99c561063.png" id="mk01" style="position:absolute; top:366.03px; left:494.68px; width:318.83px; height:346.59px">
+  <img src="media/e3435a402a1b2399a5b431f5a7e9c2a1.png" id="mk02" style="position:absolute; top:366.03px; left:819.51px; width:253.86px; height:346.59px">
+  <img src="media/74211807bf58e3a12637f8737f5492e3.png" id="mk03" style="position:absolute; top:366.03px; left:1079.37px; width:317.54px; height:346.59px">
+  <img src="media/eaa632086274ac6050dbf66bfef633a5.png" id="mk04" style="position:absolute; top:366.03px; left:1402.91px; width:244.03px; height:346.59px">
+  <img src="media/ddc9ca3205448f284d3993ef8c8df834.png" id="mk05" style="position:absolute; top:718.63px; left:273.06px; width:249.74px; height:351.37px">
+  <img src="media/daf914ad498d457d9ca39ffeecb28de3.png" id="mk06" style="position:absolute; top:718.63px; left:528.80px; width:252.89px; height:351.37px">
+  <img src="media/1319b24b7b45ab4ca323130b344075a3.png" id="mk07" style="position:absolute; top:718.63px; left:787.69px; width:259.97px; height:351.37px">
+  <img src="media/a621404cb31741ff65c1a97438dedde8.png" id="mk08" style="position:absolute; top:718.63px; left:1053.66px; width:274.80px; height:351.37px">
+  <img src="media/3a54fd70fb7377aecf81c74ae0d2ff41.png" id="mk09" style="position:absolute; top:718.63px; left:1334.46px; width:312.47px; height:351.37px">
+</section>
+<section data-i="71" id="c3b0d327" data-flat style="background:#ede7dc">
+  <img src="media/4a654cd5fcd075f0abd95fed7b850bac.webp" id="cb0dd062" data-crop="1 0% 50%" style="object-position:0% 50%;position:absolute; top:calc(50% + 0.01px); left:1088.09px; width:760.16px; height:992.92px; transform:translateY(-50%)">
+  <img src="media/d50e66a98c8bdab8a886db62350758ec.webp" id="cfcfb43a" style="position:absolute; top:43.55px; left:71.78px; width:992.93px; height:992.93px">
+</section>
+<section data-i="72" id="masks-process" class="t1 page" data-transition="fade">
+<img class="mos" src="media/86995608bd2e78c533120e81553e91f1.jpg" alt="Mask pattern — cut lines on the 3D face" style="left:12.1px;top:10.0px;width:906.3px;height:1060.0px">
+<img class="mos" src="media/119468e848429023e33bd45d46539c7c.jpg" alt="Mask pattern — flat shape" style="left:924.4px;top:10.0px;width:447.3px;height:527.0px">
+<img class="mos" src="media/d9ee8a14f2ada2532db624c865af0c5b.jpg" alt="Mask pattern — black template" style="left:1377.7px;top:10.0px;width:428.8px;height:527.0px">
+<img class="mos" src="media/a74aaeb8c9966fe7c157bad8374d47e0.jpg" alt="Mask pattern — dimensions" style="left:924.4px;top:543.0px;width:450.6px;height:527.0px">
+<img class="mos" src="media/223465d523b67e490389d2a3c8f77bea.jpg" alt="Mask pattern — wrinkled fabric simulation" style="left:1380.9px;top:543.0px;width:527.0px;height:527.0px">
+
+</section>
+<section data-i="73" id="masks-research" class="t1 page" data-transition="fade">
+<img class="mos" src="media/d626ae554d7e62a0adeee3aa939398bb.jpg" alt="Mask research 1" style="left:10.0px;top:63.6px;width:515.9px;height:381.2px">
+<img class="mos" src="media/a0a3ef04658e25d546f12e9550aabea9.jpg" alt="Mask research 13" style="left:531.9px;top:63.6px;width:538.7px;height:381.2px">
+<img class="mos" src="media/0863e456864b8a8a699808f61209b427.jpg" alt="Mask research 12" style="left:1076.7px;top:63.6px;width:374.6px;height:381.2px">
+<img class="mos" src="media/f9c522c5f0bdcc1fa1e66177b8f97de8.jpg" alt="Mask research 2" style="left:1457.2px;top:63.6px;width:232.9px;height:381.2px">
+<img class="mos" src="media/63a4262dcf02d3b2f49a8ba8eab0eee8.jpg" alt="Mask research 3" style="left:1696.1px;top:63.6px;width:213.9px;height:381.2px">
+<img class="mos" src="media/6743b86f215132deda08b35751d73e25.jpg" alt="Mask research 4" style="left:10.0px;top:450.8px;width:515.1px;height:565.7px">
+<img class="mos" src="media/1f904f95e0ff4853f77b1ce8cb3dd8fd.jpg" alt="Mask research 5" style="left:531.1px;top:450.8px;width:445.7px;height:565.7px">
+<img class="mos" src="media/c068c80ce6a8191611407de17956192d.jpg" alt="Mask research 6" style="left:982.8px;top:450.8px;width:450.1px;height:565.7px">
+<img class="mos" src="media/63191aa9d841ecc1b89012cb482a7050.jpg" alt="Mask research 11" style="left:1438.9px;top:450.8px;width:471.1px;height:565.7px">
+
+</section>
+<section data-i="74" id="df7e3007" class="t1 page" data-transition="fade">
+<img class="mos" src="media/179b6ba89858c11a50378d5809a1b71a.jpg" alt="Mask research 8" style="left:10.0px;top:225.7px;width:631.0px;height:628.5px">
+<img class="mos" src="media/3b97b9211c09ef3647ca01a290aec636.jpg" alt="Mask research 9" style="left:647.0px;top:225.7px;width:628.5px;height:628.5px">
+<img class="mos" src="media/8b6f5954f044351563a25fd2d55b0eb3.jpg" alt="Mask research 10" style="left:1281.5px;top:225.7px;width:628.5px;height:628.5px">
+
+</section>
+<section data-i="75" id="masks-result" class="t1 page" data-transition="fade">
+<img class="mos" src="media/44e95acb61cf2a40001159c14eb637ec.jpg" alt="Mask of masks — dark fabric" style="left:29.5px;top:10.0px;width:1060.0px;height:1060.0px">
+<img class="mos" src="media/04a8ca498b8a894721b4f4aa16ef09dc.jpg" alt="Mask — black dotted fabric" style="left:1095.5px;top:10.0px;width:795.0px;height:1060.0px">
+
+</section>
+<section data-i="76" id="ca-p1" class="t1 page" data-transition="fade">
+<video src="media/ecf5b3dd9bc15399c227371ae8567510.mp4" poster="media/0d55b647740f811304d85df3aca553f4.jpg" playsinline preload="auto" muted loop class="mos" style="object-fit:cover;left:10.0px;top:144.0px;width:633.6px;height:792.0px"></video>
+<video src="media/59efa45355dbf1426a2a02122a07050d.mp4" poster="media/10616d7ce9674c683191bf0487fa1565.jpg" playsinline preload="auto" controls data-click class="mos" data-crop="1 1.071% 50%" style="object-fit:cover;object-position:1.071% 50%;left:649.6px;top:144.0px;width:620.8px;height:792.0px"></video>
+<video src="media/75623cf828b1cbf61dd533df0a8af385.mp4" poster="media/d80317202fe5e844dc74e2406b3fd90a.jpg" playsinline preload="auto" muted loop class="mos" style="object-fit:cover;left:1276.4px;top:144.0px;width:633.6px;height:792.0px"></video>
+
+</section>
+<section data-i="77" id="masks-neo" class="t1 page" data-transition="fade">
+<img class="mos" src="media/b050130de472604e06ac82c81a3a64d8.jpg" alt="NEO — blob face" style="left:107.8px;top:10.0px;width:421.6px;height:527.0px">
+<img class="mos" src="media/630135b9a49a51ae70bd20dffc554810.jpg" alt="NEO — blob face" style="left:535.4px;top:10.0px;width:421.6px;height:527.0px">
+<img class="mos" src="media/e75a1450fe0971b6ff745d91c85bc07b.jpg" alt="NEO — blob face" style="left:963.0px;top:10.0px;width:421.6px;height:527.0px">
+<img class="mos" src="media/a02aeabcc27dbee9a44625e284ff6e31.webp" alt="NEO — blob face" style="left:1390.6px;top:10.0px;width:421.6px;height:527.0px">
+<img class="mos" src="media/a15ca933ef2958d16b458e78cb219e31.jpg" alt="NEO — blob face" style="left:107.8px;top:543.0px;width:421.6px;height:527.0px">
+<img class="mos" src="media/cf7d37447d8c99da8920f33310ab8c7b.jpg" alt="NEO — blob face" style="left:535.4px;top:543.0px;width:421.6px;height:527.0px">
+<img class="mos" src="media/d88075650e1e93c51650a412d8054747.webp" alt="NEO — blob face" style="left:963.0px;top:543.0px;width:421.6px;height:527.0px">
+<img class="mos" src="media/247ae2ede27f8198a588bacb72a40aaf.jpg" alt="NEO — blob face" style="left:1390.6px;top:543.0px;width:421.6px;height:527.0px">
+
+</section>
+<section data-i="78" id="2ffb3e55" class="t1 page" data-transition="fade">
+<img class="mos" src="media/a95085b8f73cdb4bad76a95485367672.webp" style="left:109.0px;top:10.0px;width:848.0px;height:1060.0px">
+<img class="mos" src="media/63a2e174ba05bf2b38b531149c895233.webp" style="left:963.0px;top:10.0px;width:848.0px;height:1060.0px">
+
+</section>
+<section data-i="79" id="824ff6e5" data-flat style="background:#ede7dc">
+  <img src="media/dd228848cc632c218752219fcaa1783f.webp" id="0ef3dbb9" style="position:absolute; top:calc(50% + 0.01px); left:723.23px; width:1001.19px; height:999.62px; transform:translateY(-50%)">
+  <img src="media/b50a406690377b5dfb6e9cc58b293dba.webp" id="24691518" style="position:absolute; top:calc(50% + 0.01px); left:195.62px; width:479.92px; height:915.6px; transform:translateY(-50%)">
+</section>
+<section data-i="80" id="2a523f1f" data-flat style="background:#ede7dc">
+  <img src="media/9a37a1eb14503b82a0de878d24002d19.webp" id="88c6103f" style="position:absolute; left:920.0px; top:43.5px; width:990.0px; height:993.0px">
+  <img src="media/661753a056d051ea3c47c6a4b1eef062.png" id="d92ddc87" style="position:absolute; left:10.0px; top:43.5px; width:904.0px; height:993.0px">
+</section>
+<section data-i="81" id="ca-p2" class="t1 page" data-transition="fade">
+<video src="media/aebed64cdb6841a0afd17a706e658559.mp4" poster="media/f660da959b961d451a4f3c910b0dcea1.jpg" playsinline preload="auto" muted loop class="mos" style="object-fit:cover;left:10px;top:39.8px;width:1002.3px;height:1000.3px"></video>
+<video src="media/b9d300f6e0c991a968cde28ee2447e39.mp4" poster="media/4d61e01a6438482361ca189f68dbb2f7.jpg" playsinline preload="auto" muted loop class="mos" style="object-fit:cover;left:1018.3px;top:39.8px;width:891.7px;height:1000.3px"></video>
+
+</section>
+<section data-i="82" id="ca-p4" class="t1 page" data-transition="fade">
+<video src="media/ea5e0824072110c1a15926ea78b7df76.mp4" poster="media/39170add4b83c0bfd5e02946e455399e.jpg" playsinline preload="auto" muted loop class="mos" style="object-fit:cover;left:125.3px;top:10px;width:842.6px;height:1060px"></video>
+<video src="media/c184bb5a86ad80f68d7884e1c80fecd1.mp4" poster="media/39b73b5fd17189d1fb4170b11163b765.jpg" playsinline preload="auto" muted loop class="mos" style="object-fit:cover;left:973.8px;top:10px;width:820.9px;height:1060px"></video>
+
+</section>
+<section data-i="83" id="masks-dot" class="t1 page" data-transition="fade">
+<video src="media/7af67fc160dbadc5cb10afc4d8c92e83.mp4" poster="media/d02399b54d69be673174c0f33ff64fd9.jpg" playsinline preload="auto" muted loop class="mos" style="object-fit:cover;width:898px;height:898px;box-sizing:border-box;top:91px;left:53px"></video>
+<video src="media/0a0b02c3b2156371691932cf6176d044.mp4" poster="media/7295d974219a1afd1e262dfcf98f178a.jpg" playsinline preload="auto" muted loop class="mos" style="object-fit:cover;top:91px;left:970px;width:898px;height:898px;box-sizing:border-box"></video>
+
+</section>
+<section data-i="84" id="f0c929fb" data-flat style="background:#ede7dc">
+  <img src="media/6f132fb7031979ceeabb57c56e056a8b.webp" id="e663cd18" style="position:absolute; top:40.94px; right:157.35px; width:804.54px; height:998.13px">
+  <img src="media/cc1d62f3e5dca617b273248b3c533129.webp" id="cd25e82c" style="position:absolute; top:40.95px; left:157.36px; width:780.69px; height:996.6px">
+</section>
+<section data-i="85" id="merci" class="t1" data-transition="fade">
+<p class="script">Merci</p>
+<div class="wbox"><div class="wcover"></div></div>
+</section>
+</div></div>
+<div id="hud"></div>
+<div id="help">← → pour naviguer · F pour le plein écran</div>
+<script>
+(function(){
+  var slides=[].slice.call(document.querySelectorAll('#deck>section'));
+  var deck=document.getElementById('deck'), hud=document.getElementById('hud');
+  var cur=0;
+  function fit(){
+    var s=Math.min(window.innerWidth/1920, window.innerHeight/1080);
+    deck.style.transform='scale('+s+')';
+  }
+  function show(n){
+    n=Math.max(0,Math.min(slides.length-1,n));
+    slides.forEach(function(el,i){
+      var on=i===n;
+      el.classList.toggle('on',on);
+      el.querySelectorAll('video').forEach(function(v){
+        if(on){ try{v.currentTime=0;}catch(e){} if(!v.hasAttribute('data-click')){var p=v.play(); if(p&&p.catch)p.catch(function(){});} }
+        else v.pause();
+      });
+    });
+    cur=n; hud.textContent=(n+1)+' / '+slides.length;
+    if(history.replaceState) history.replaceState(null,'','#'+(n+1));
+    // warm the next slide's videos
+    var nx=slides[n+1]; if(nx) nx.querySelectorAll('video').forEach(function(v){v.preload='auto';});
+  }
+  function fs(){
+    var d=document.documentElement;
+    if(!document.fullscreenElement && !document.webkitFullscreenElement){
+      (d.requestFullscreen||d.webkitRequestFullscreen).call(d);
+    } else {
+      (document.exitFullscreen||document.webkitExitFullscreen).call(document);
+    }
+  }
+  document.addEventListener('keydown',function(e){
+    var k=e.key;
+    if(k==='ArrowRight'||k==='ArrowDown'||k===' '||k==='PageDown'||k==='Enter'){e.preventDefault();show(cur+1);}
+    else if(k==='ArrowLeft'||k==='ArrowUp'||k==='PageUp'||k==='Backspace'){e.preventDefault();show(cur-1);}
+    else if(k==='Home'){show(0);} else if(k==='End'){show(slides.length-1);}
+    else if(k==='f'||k==='F'){fs();}
+  });
+  document.addEventListener('click',function(e){
+    if(e.target.closest && e.target.closest('video[data-click]')) return;
+    if(e.clientX < window.innerWidth*0.25) show(cur-1); else show(cur+1);
+  });
+  var t; document.addEventListener('mousemove',function(){document.body.classList.add('hud');clearTimeout(t);t=setTimeout(function(){document.body.classList.remove('hud');},1500);});
+  setTimeout(function(){document.getElementById('help').style.opacity=0;},4000);
+  window.addEventListener('resize',fit); fit();
+  var h=parseInt((location.hash||'').slice(1),10); show(isNaN(h)?0:h-1);
+})();
+</script>
+</body></html>
